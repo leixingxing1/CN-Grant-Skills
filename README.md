@@ -30,6 +30,7 @@
 | **质量把关** | 写完还有函评模拟、去模板腔、合规检查三道审查 | 写完即止 |
 | **模型兼容** | 每个口一份可直接粘贴的 Prompt（完整版＋精简版），同时是标准 Agent Skills | 绑定单一工具 |
 | **诚信合规** | 不编造文献，缺失信息标【待核】；附 AI 使用说明模板与文献核验流程 | 少有涉及 |
+| **学术深度** | 方法论框架（CARS、Toulmin、强推断、巴斯德象限）、按研究类型的设计规范、伦理法规、预算与诚信自查 | 只有写作技巧 |
 
 <a id="quickstart"></a>
 
@@ -122,11 +123,11 @@ flowchart LR
 
 | 技能 | 做什么 | 典型说法 | 不负责 |
 |---|---|---|---|
-| [`cn-grant-writer`](skills/cn-grant-writer/) | 主技能：定口、立表、按当年提纲分章节写作、论证链审计 | “帮我写青C的研究内容” | 给出评审结论 |
-| [`cn-grant-reviewer`](skills/cn-grant-reviewer/) | 模拟函评：按类别逐项打分，问题分三级，给示例改写 | “帮我模拟函评、挑毛病” | 直接重写全文 |
-| [`cn-grant-humanizer`](skills/cn-grant-humanizer/) | 去模板腔：识别并改写 29 类套话模式，保真；附自检脚本 | “太像AI写的，帮我去套话” | 承诺通过检测器 |
-| [`cn-grant-compliance`](skills/cn-grant-compliance/) | 形式审查、AI 使用说明、参考文献核验 | “提交前帮我查一遍” | 替代单位审核 |
-| [`cn-grant-figures`](skills/cn-grant-figures/) | 技术路线图（Mermaid）与甘特图（PNG/SVG/PDF） | “画技术路线图和甘特图” | 精修排版 |
+| [`cn-grant-writer`](skills/cn-grant-writer/) | 主技能：定口、立表、按当年提纲分章节写作、论证链审计；含方法论、研究设计规范、段落骨架、重投与转投 | “帮我写青C的研究内容”“根据评审意见改” | 给出评审结论 |
+| [`cn-grant-reviewer`](skills/cn-grant-reviewer/) | 函评与会评模拟：锚定评分、多评审人会评、按研究类型核查严谨性、解读真实评审意见 | “帮我模拟函评、挑毛病” | 直接重写全文 |
+| [`cn-grant-humanizer`](skills/cn-grant-humanizer/) | 去模板腔与语体校准：38 类模式、五遍法；附自检与保真核对脚本 | “太像AI写的，帮我去套话” | 承诺通过检测器 |
+| [`cn-grant-compliance`](skills/cn-grant-compliance/) | 形式审查、AI 使用说明、伦理法规、诚信风险、预算编制、文献核验 | “提交前帮我查一遍” | 替代单位审核 |
+| [`cn-grant-figures`](skills/cn-grant-figures/) | 12 个 Mermaid 模板、色盲友好与灰度打印甘特图、组图规范检查 | “画技术路线图和甘特图” | 精修排版 |
 
 只装一个的话，装 `cn-grant-writer`：它内置了简版的评审、去模板腔和合规检查。
 
@@ -144,11 +145,11 @@ flowchart LR
 cn-grant-skills/
 ├── prompts/            网页用：每个口一份 Prompt（自动生成）+ 14 张单任务卡片
 ├── skills/             Agent Skills 标准格式的 5 个技能（规则的单一事实源）
-│   ├── cn-grant-writer/       14 个口 · 8 份章节指南 · 学部画像 · 骨架模板
-│   ├── cn-grant-reviewer/     评审维度 · 45 条扣分点 · 输出模板
-│   ├── cn-grant-humanizer/    29 类模式 · 改写示例 · 自检脚本
-│   ├── cn-grant-compliance/   政策速查 · AI 使用说明 · 形式审查 · 文献核验
-│   └── cn-grant-figures/      Mermaid 模板 · 甘特图与路线图脚本
+│   ├── cn-grant-writer/       14 个口 · 方法论 · 研究设计 · 段落骨架 · 重投转投 · 章节指南 · 模板
+│   ├── cn-grant-reviewer/     锚定评分 · 评审人设 · 严谨性核查 · 60 条扣分点
+│   ├── cn-grant-humanizer/    语体理论 · 38 类模式 · 五遍法 · 自检与保真核对
+│   ├── cn-grant-compliance/   政策 · AI 说明 · 伦理法规 · 诚信 · 预算 · 文献核验
+│   └── cn-grant-figures/      可视化原则 · 12 个模板 · 组图规范 · 脚本
 ├── templates/          可直接填写的申请书骨架（自动同步）
 ├── docs/               新手指南、平台用法、常见问题、政策速查、维护指南
 ├── examples/           虚构演示
@@ -163,7 +164,7 @@ cn-grant-skills/
 <details>
 <summary><b>能帮我“降 AIGC 率”吗？</b></summary>
 
-内置的 `cn-grant-humanizer` 会识别并改写 29 类模板腔模式（宏大开场、段尾口号、无源断言、强行三连等），并提供本地自检脚本，让文字更具体、更像研究者本人写的。但它不承诺通过任何检测器：同一篇文章在不同检测平台的结果可能相差数倍；国自然关心的是内容是否由申请人提出并核实、是否如实声明。最可靠的做法是：思想和数据是你自己的，AI 只辅助表达，并按要求声明。
+内置的 `cn-grant-humanizer` 会识别并改写 38 类模板腔模式（宏大开场、段尾口号、无源断言、强行三连等），并提供本地自检脚本，让文字更具体、更像研究者本人写的。但它不承诺通过任何检测器：同一篇文章在不同检测平台的结果可能相差数倍；国自然关心的是内容是否由申请人提出并核实、是否如实声明。最可靠的做法是：思想和数据是你自己的，AI 只辅助表达，并按要求声明。
 
 </details>
 

@@ -122,7 +122,7 @@ def fund_block(meta: dict, md: str) -> str:
 def full_prompt(meta: dict, body: str) -> str:
     return "\n\n".join([
         part("role"), part("redlines"), fund_block(meta, clean(body)),
-        part("workflow"), part("worksheet"), part("sections"), part("disciplines"),
+        part("workflow"), part("worksheet"), part("frameworks"), part("sections"), part("disciplines"),
         part("humanizer"), part("output"), part("opening"),
     ])
 
@@ -145,7 +145,7 @@ def universal_prompt(funds: list[tuple[dict, str]]) -> str:
     return "\n\n".join([
         part("role"), part("redlines"), part("router") + "\n\n" + "\n".join(rows),
         "## 各类别要点\n\n" + "\n\n".join(details),
-        part("workflow"), part("worksheet"), part("sections"), part("disciplines"),
+        part("workflow"), part("worksheet"), part("frameworks"), part("sections"), part("disciplines"),
         part("humanizer"), part("output"), part("opening-universal"),
     ])
 

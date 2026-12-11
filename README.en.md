@@ -35,7 +35,7 @@
 |---|---|
 | `cn-grant-writer` | Main skill: identify the funding type, build the research-question worksheet, draft each section against the current official outline, audit the argument chain |
 | `cn-grant-reviewer` | Simulated peer review with type-specific criteria, graded issues and rewrite suggestions |
-| `cn-grant-humanizer` | Removes boilerplate and “AI-style” patterns (29 types) while preserving facts; includes a local self-check script. It does not promise to pass any AI detector |
+| `cn-grant-humanizer` | Removes boilerplate and “AI-style” patterns (38 types) with a five-pass, theory-grounded protocol while preserving facts; includes a local self-check and fidelity-check script. It does not promise to pass any AI detector |
 | `cn-grant-compliance` | Formal checks, AI-use disclosure drafts, reference verification |
 | `cn-grant-figures` | Mermaid roadmaps and Gantt charts (PNG/SVG/PDF) |
 
