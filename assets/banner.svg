@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="CN-Grant-Skills 中文基金本子写作技能包">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3d91"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#grid)"/>
+  <g transform="translate(1000,62)">
+    <rect x="22" y="22" width="156" height="200" rx="14" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="0" y="0" width="156" height="200" rx="14" fill="#ffffff" fill-opacity="0.95"/>
+    <rect x="22" y="28" width="112" height="12" rx="6" fill="#0b3d91"/>
+    <rect x="22" y="58" width="96" height="9" rx="4.5" fill="#94a3b8"/>
+    <rect x="22" y="78" width="108" height="9" rx="4.5" fill="#94a3b8"/>
+    <rect x="22" y="98" width="74" height="9" rx="4.5" fill="#94a3b8"/>
+    <rect x="22" y="118" width="100" height="9" rx="4.5" fill="#94a3b8"/>
+    <path d="M34 160 l16 16 l34 -36" fill="none" stroke="#0f766e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="72" y="128" font-family="Inter, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="66" font-weight="800" fill="#ffffff">CN-Grant-Skills</text>
+  <text x="74" y="190" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif" font-size="36" font-weight="600" fill="#e2e8f0">中文基金本子写作技能包</text>
+  <text x="74" y="246" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif" font-size="25" fill="#cbd5e1">按口写本子 · 一表三审 · 任意大模型可用</text>
+</svg>
