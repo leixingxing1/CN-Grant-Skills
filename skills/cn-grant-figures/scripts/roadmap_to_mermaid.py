@@ -7,6 +7,7 @@
   python roadmap_to_mermaid.py roadmap.json -o roadmap.md     # Markdown（含 mermaid 代码块，GitHub 可直接预览）
   python roadmap_to_mermaid.py roadmap.json -o roadmap.mmd    # 纯 Mermaid 代码
   python roadmap_to_mermaid.py roadmap.json --raw             # 打印到屏幕
+  python roadmap_to_mermaid.py roadmap.json --direction LR --palette okabe-ito --raw
 
 输入格式（JSON，示例见 examples/roadmap.json）：
   {
@@ -63,7 +64,17 @@ def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def to_mermaid(spec: dict, width: int) -> str:
+THEMES = {
+    "default": ("fill:#dbeafe,stroke:#1d4ed8,color:#0f172a",
+                "fill:#fef9c3,stroke:#a16207,color:#0f172a",
+                "fill:#dcfce7,stroke:#15803d,color:#0f172a"),
+    "okabe-ito": ("fill:#ffffff,stroke:#0072B2,stroke-width:2px,color:#0f172a",
+                  "fill:#ffffff,stroke:#E69F00,stroke-width:2px,color:#0f172a",
+                  "fill:#ffffff,stroke:#009E73,stroke-width:2px,color:#0f172a"),
+}
+
+
+def to_mermaid(spec: dict, width: int, direction: str = "TB", palette: str = "default") -> str:
     contents = spec.get("contents") or []
     if not contents:
         sys.exit("contents 不能为空")
@@ -72,7 +83,7 @@ def to_mermaid(spec: dict, width: int) -> str:
     targets = {j for _, j in links}
     sources = {i for i, _ in links}
 
-    lines = ["flowchart TB"]
+    lines = [f"flowchart {direction}"]
     if spec.get("question"):
         lines.append(f'    Q["关键科学问题<br/>{wrap(spec["question"], width)}"]:::q')
 
@@ -112,11 +123,8 @@ def to_mermaid(spec: dict, width: int) -> str:
             if (i - 1) not in sources:
                 lines.append(f"    {last(i)} --> G")
 
-    lines += [
-        "    classDef q fill:#dbeafe,stroke:#1d4ed8,color:#0f172a",
-        "    classDef o fill:#fef9c3,stroke:#a16207,color:#0f172a",
-        "    classDef g fill:#dcfce7,stroke:#15803d,color:#0f172a",
-    ]
+    q_style, o_style, g_style = THEMES[palette]
+    lines += [f"    classDef q {q_style}", f"    classDef o {o_style}", f"    classDef g {g_style}"]
     return "\n".join(lines)
 
 
@@ -126,10 +134,12 @@ def main() -> None:
     ap.add_argument("-o", "--output", help="输出文件：.md（含代码块）或 .mmd（纯代码）")
     ap.add_argument("--raw", action="store_true", help="只打印 Mermaid 代码")
     ap.add_argument("--width", type=int, default=14, help="节点每行字数，默认 14")
+    ap.add_argument("--direction", choices=["TB", "LR"], default="TB", help="TB 自上而下，LR 自左向右")
+    ap.add_argument("--palette", choices=["default", "okabe-ito"], default="default", help="节点配色")
     args = ap.parse_args()
 
     spec = load(Path(args.input))
-    code = to_mermaid(spec, args.width)
+    code = to_mermaid(spec, args.width, args.direction, args.palette)
     if args.raw or not args.output:
         print(code)
         return

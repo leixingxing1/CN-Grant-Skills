@@ -7,6 +7,8 @@
   python gantt.py plan.json -o gantt.png
   python gantt.py plan.csv  -o gantt.svg --title 年度研究计划
   python gantt.py plan.json -o gantt.pdf --font /path/to/NotoSansCJKsc-Regular.otf
+  python gantt.py plan.json -o gantt.png --palette okabe-ito      # 色盲友好配色
+  python gantt.py plan.json -o gantt.png --palette gray --hatch   # 灰度打印
 
 输入格式（JSON，示例见 examples/plan.json）：
   {"title": "年度研究计划",
@@ -37,8 +39,13 @@ try:
 except ImportError:
     sys.exit("需要先安装 matplotlib：pip install matplotlib")
 
-PALETTE = ["#2563eb", "#0d9488", "#7c3aed", "#d97706", "#db2777", "#64748b"]
-MILESTONE_COLOR = "#b91c1c"
+PALETTES = {
+    "default": ["#2563eb", "#0d9488", "#7c3aed", "#d97706", "#db2777", "#64748b"],
+    "okabe-ito": ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00"],
+    "gray": ["#1f2937", "#4b5563", "#6b7280", "#9ca3af", "#374151", "#d1d5db"],
+}
+MILESTONE_COLORS = {"default": "#b91c1c", "okabe-ito": "#D55E00", "gray": "#111827"}
+HATCHES = ["", "//", "..", "xx", "\\\\", "--"]
 CJK_CANDIDATES = [
     "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Source Han Sans CN",
     "PingFang SC", "Microsoft YaHei", "SimHei", "Heiti SC", "STHeiti",
@@ -107,7 +114,8 @@ def load(path: Path) -> dict:
     return data
 
 
-def build(data: dict, out: Path, title: str | None, dpi: int, width: float) -> None:
+def build(data: dict, out: Path, title: str | None, dpi: int, width: float,
+          palette: str = "default", hatch: bool = False) -> None:
     tasks = data["tasks"]
     starts = [parse_month(t["start"]) for t in tasks]
     ends = [parse_month(t.get("end") or t["start"]) for t in tasks]
@@ -124,7 +132,10 @@ def build(data: dict, out: Path, title: str | None, dpi: int, width: float) -> N
         g = t.get("group", "") or "其他"
         if g not in groups and not t.get("milestone"):
             groups.append(g)
-    color_of = {g: PALETTE[i % len(PALETTE)] for i, g in enumerate(groups)}
+    colors = PALETTES[palette]
+    color_of = {g: colors[i % len(colors)] for i, g in enumerate(groups)}
+    hatch_of = {g: (HATCHES[i % len(HATCHES)] if hatch else "") for i, g in enumerate(groups)}
+    ms_color = MILESTONE_COLORS.get(palette, "#b91c1c")
 
     n = len(tasks)
     fig_h = max(2.6, 0.42 * n + 1.5)
@@ -132,11 +143,12 @@ def build(data: dict, out: Path, title: str | None, dpi: int, width: float) -> N
 
     for row, (t, s, e) in enumerate(zip(tasks, starts, ends)):
         if t.get("milestone"):
-            ax.scatter(idx(s) + 0.5, row, marker="D", s=70, color=MILESTONE_COLOR, zorder=3)
+            ax.scatter(idx(s) + 0.5, row, marker="D", s=70, color=ms_color, zorder=3)
         else:
             g = t.get("group", "") or "其他"
             ax.barh(row, idx(e) - idx(s) + 1, left=idx(s), height=0.55,
-                    color=color_of[g], alpha=0.9, edgecolor="white", linewidth=0.8, zorder=2)
+                    color=color_of[g], alpha=0.9, edgecolor="white", linewidth=0.8, zorder=2,
+                    hatch=hatch_of[g])
 
     ax.set_yticks(range(n))
     ax.set_yticklabels([t["name"] for t in tasks], fontsize=10)
@@ -162,9 +174,9 @@ def build(data: dict, out: Path, title: str | None, dpi: int, width: float) -> N
         ax.spines[side].set_visible(False)
     ax.spines["top"].set_color("#94a3b8")
 
-    handles = [Patch(color=color_of[g], label=g) for g in groups]
+    handles = [Patch(facecolor=color_of[g], edgecolor="white", hatch=hatch_of[g], label=g) for g in groups]
     if any(t.get("milestone") for t in tasks):
-        handles.append(Line2D([0], [0], marker="D", color="w", markerfacecolor=MILESTONE_COLOR,
+        handles.append(Line2D([0], [0], marker="D", color="w", markerfacecolor=ms_color,
                               markersize=8, label="里程碑"))
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.02),
               ncol=min(len(handles), 5), frameon=False, fontsize=9)
@@ -185,12 +197,15 @@ def main() -> None:
     ap.add_argument("--dpi", type=int, default=300)
     ap.add_argument("--width", type=float, default=10.0, help="图宽（英寸）")
     ap.add_argument("--font", help="中文字体文件路径（自动查找失败时使用）")
+    ap.add_argument("--palette", choices=sorted(PALETTES), default="default",
+                    help="配色：default、okabe-ito（色盲友好）、gray（灰度打印）")
+    ap.add_argument("--hatch", action="store_true", help="为各组加填充纹理，便于黑白打印区分")
     args = ap.parse_args()
 
     used = setup_font(args.font)
     data = load(Path(args.input))
     out = Path(args.output)
-    build(data, out, args.title, args.dpi, args.width)
+    build(data, out, args.title, args.dpi, args.width, args.palette, args.hatch)
     print(f"已生成：{out}" + (f"（字体：{used}）" if used else ""))
 
 

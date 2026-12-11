@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-中文学术／基金文本“模板腔”自检（启发式工具，不是AI检测器）
+中文学术／基金文本“模板腔”自检与保真核对（启发式工具，不是AI检测器）
 
-它统计宏大开场、空泛意义句、无源断言、夸大用语、对比套话、连接词堆砌等模式的
-出现次数和密度，列出问题句，并给出一个 0–100 的“模板腔指数”。
-指数只适合用来比较同一篇文本修改前后的变化，不代表任何检测平台的结果。
+功能
+  1. 统计可自动识别的模式（A–G组，编号与 references/patterns.md 一致）的次数与密度，列出问题句；
+  2. 统计限定语、强化语和自我提及，辅助“措辞校准”；
+  3. 统计句长分布，提示句长过于均匀；
+  4. 对比修改前后：模板腔指数变化，以及数字、引用标记、【待核】标记的保真核对。
+指数只适合比较同一文本修改前后的变化，不代表任何检测平台的结果。
+需要语义判断的模式（如 E3 三处复述、F6 长定语）不做自动识别。
 
-用法：
-  python ai_tells_check.py draft.md                 # 输出 Markdown 报告
-  python ai_tells_check.py draft.md --json          # 输出 JSON
-  python ai_tells_check.py before.md after.md       # 对比修改前后
+用法
+  python ai_tells_check.py draft.md                 # Markdown 报告
+  python ai_tells_check.py draft.md --json          # JSON
+  python ai_tells_check.py before.md after.md       # 修改前后对比（含保真核对）
   python ai_tells_check.py draft.docx --top 30      # 读取 Word 需 pip install python-docx
   cat draft.txt | python ai_tells_check.py -        # 从标准输入读取
-
-模式编号与 references/patterns.md 一致。仅依赖 Python 3.8+ 标准库。
+仅依赖 Python 3.8+ 标准库。
 """
 from __future__ import annotations
 
@@ -24,6 +27,7 @@ import math
 import re
 import statistics
 import sys
+from collections import Counter
 from pathlib import Path
 
 # (编号, 名称, 权重, 正则列表, 改写建议)
@@ -91,12 +95,39 @@ PATTERNS = [
     ("E5", "可行性套话", 2, [
         r"(?:扎实|坚实)的?(?:理论|研究)?基础", r"丰富的?(?:研究|实践|工作)?经验", r"结构合理",
     ], "换成与研究内容对应的具体证据（图、数据、平台）。"),
+    ("F1", "万能动词“进行”", 1, [
+        r"进行(?:了)?[^。！？；\n]{0,12}?(?:研究|分析|探讨|表征|测试|评价|优化|处理|调查|验证)",
+    ], "改用实义动词，如“分析了”“表征了”。"),
+    ("F2", "“的”字叠用", 1, [
+        r"的[^。！？；，、\n的]{1,8}的[^。！？；，、\n的]{1,8}的",
+    ], "拆句，或删去可以省略的“的”。"),
+    ("F3", "“对于……而言”", 1, [r"对于?[^。！？；\n]{1,20}?(?:来说|而言)"],
+     "把对象直接作主语。"),
+    ("F4", "“被”字滥用", 1, [r"被(?:广泛地?)?(?:应用|认为|证明|证实|用于|视为|称为|报道)"],
+     "改为主动或无标记被动；“被认为”要说明谁认为并附引用。"),
+    ("F5", "冗余量词", 1, [r"(?:一个|一种|一系列)(?:重要|有效|新型|关键|全新|优异|显著|系统)的?"],
+     "删去不承载信息的量词。"),
+    ("G1", "过度强化", 2, [
+        r"充分(?:证明|说明|表明)", r"毋庸置疑", r"显而易见", r"必然(?:会|导致|带来)", r"无可争议",
+    ], "按证据强度降低措辞。"),
 ]
 
 EXTRA_ADVICE = {
     "B3": ("段尾口号", "删除，或换成这一段推出的具体结论。"),
     "C4": ("句长均匀", "短句下判断，长句承载机制与条件，让节奏有变化。"),
+    "G2": ("证据与措辞错配", "预实验、单项研究的结论改为“初步观察到”“提示”，并写明样本量或来源。"),
+    "G3": ("自我提及混乱", "研究计划用“本项目”，人用“申请人”或“课题组”，已完成工作用“前期研究”，全文一致。"),
 }
+EXTRA_WEIGHTS = {"B3": 2, "C4": 0, "G2": 2, "G3": 1}
+
+HEDGES = ("可能", "或许", "也许", "初步", "提示", "推测", "有望", "似乎", "倾向于", "在一定程度上")
+BOOSTERS = ("证实", "证明", "显然", "必然", "充分", "毋庸置疑", "无疑", "确证", "彻底")
+SELF_MENTIONS = ("本项目", "本研究", "本课题", "我们", "申请人", "课题组")
+WEAK_EVIDENCE_RE = re.compile(r"预实验|初步|小样本|少量样本")
+STRONG_CLAIM_RE = re.compile(r"证实|证明|充分|确证|已经表明")
+CITE_MARK_RE = re.compile(r"\[\s*\d+(?:\s*[,，\-–~]\s*\d+)*\s*\]")
+NUMBER_RE = re.compile(r"(?<![A-Za-z\d.])\d+(?:\.\d+)?\s*(?:%|‰)?")
+PENDING_RE = re.compile(r"【待核[^】]*】")
 
 CITATION_RE = re.compile(
     r"\[\s*\d+(?:\s*[,，\-–~]\s*\d+)*\s*\]"      # [1] [1,2] [3-5]
@@ -170,10 +201,13 @@ def analyze(raw: str, top: int = 20) -> dict:
     sentences = split_sentences(text)
 
     counts = {pid: 0 for pid, *_ in PATTERNS}
+    counts.update({k: 0 for k in EXTRA_ADVICE})
     examples: dict[str, str] = {}
     flagged = []
     for s in sentences:
         hits = find_hits(s)
+        if WEAK_EVIDENCE_RE.search(s) and STRONG_CLAIM_RE.search(s):
+            hits.append("G2")
         for h in hits:
             counts[h] += 1
             examples.setdefault(h, s[:60])
@@ -198,8 +232,17 @@ def analyze(raw: str, top: int = 20) -> dict:
     uniform = len(lengths) >= 8 and cv < 0.35
     counts["C4"] = 1 if uniform else 0
 
+    # G3：自我提及混乱（文档级）
+    used = [m for m in SELF_MENTIONS if m in text]
+    counts["G3"] = 1 if len(used) >= 4 else 0
+    if counts["G3"]:
+        examples["G3"] = "、".join(used)
+
+    hedges = sum(text.count(h) for h in HEDGES)
+    boosters = sum(text.count(b) for b in BOOSTERS)
+
     weights = {pid: w for pid, _n, w, *_ in PATTERNS}
-    weights.update({"B3": 2, "C4": 0})
+    weights.update(EXTRA_WEIGHTS)
     raw_density = sum(weights[k] * v for k, v in counts.items()) / (chars / 1000)
     score = 100 * (1 - math.exp(-raw_density / 25))
     if uniform:
@@ -218,6 +261,12 @@ def analyze(raw: str, top: int = 20) -> dict:
         "per_1000": {k: round(v / (chars / 1000), 2) for k, v in counts.items()},
         "examples": examples,
         "flagged": flagged[:top],
+        "calibration": {
+            "hedges": hedges, "boosters": boosters,
+            "hedges_per_1000": round(hedges / (chars / 1000), 2),
+            "boosters_per_1000": round(boosters / (chars / 1000), 2),
+            "self_mentions": used,
+        },
     }
 
 
@@ -260,6 +309,10 @@ def to_markdown(r: dict, label: str) -> str:
         f"平均 {sl['mean']} 字，标准差 {sl['stdev']}，变异系数 {sl['cv']}"
         + ("（句长过于均匀，建议长短交错）" if sl["uniform"] else ""),
         "",
+        "## 措辞校准",
+        "",
+        calibration_text(r["calibration"]),
+        "",
         f"## 问题句（前 {len(r['flagged'])} 条）",
         "",
     ]
@@ -272,6 +325,55 @@ def to_markdown(r: dict, label: str) -> str:
             lines.append(f"- **{pid} {name_of(pid)}**：{advice_of(pid)}")
         lines.append("- 完整规则与示例见 references/patterns.md、references/examples.md。")
     return "\n".join(lines)
+
+
+def calibration_text(c: dict) -> str:
+    note = "限定语与强化语大体均衡。"
+    if c["boosters_per_1000"] > 3 and c["boosters"] > 2 * max(c["hedges"], 1):
+        note = "强化语偏多，请逐一核对是否有足够证据支撑。"
+    elif c["hedges_per_1000"] > 12:
+        note = "限定语偏多，论证可能显得犹豫；有证据的地方可以直接陈述。"
+    mentions = "、".join(c["self_mentions"]) or "无"
+    return (f"限定语 {c['hedges']} 处（每千字 {c['hedges_per_1000']}），"
+            f"强化语 {c['boosters']} 处（每千字 {c['boosters_per_1000']}）。{note}"
+            f"自我提及：{mentions}。")
+
+
+def fidelity(before: str, after: str) -> dict:
+    def nums(t: str) -> Counter:
+        t = PENDING_RE.sub("", CITE_MARK_RE.sub("", t))
+        return Counter(re.sub(r"\s", "", m.group()) for m in NUMBER_RE.finditer(t))
+
+    def cites(t: str) -> Counter:
+        return Counter(re.sub(r"\s", "", m.group()).replace("，", ",") for m in CITE_MARK_RE.finditer(t))
+
+    na, nb, ca, cb = nums(before), nums(after), cites(before), cites(after)
+    return {
+        "numbers_removed": sorted((na - nb).elements()),
+        "numbers_added": sorted((nb - na).elements()),
+        "citations_removed": sorted((ca - cb).elements()),
+        "citations_added": sorted((cb - ca).elements()),
+        "pending_before": len(PENDING_RE.findall(before)),
+        "pending_after": len(PENDING_RE.findall(after)),
+    }
+
+
+def fidelity_markdown(f: dict) -> str:
+    def show(items: list) -> str:
+        return "、".join(items) if items else "无"
+    return "\n".join([
+        "## 保真核对",
+        "",
+        "| 项目 | 结果 |",
+        "|---|---|",
+        f"| 仅在修改前出现的数字 | {show(f['numbers_removed'])} |",
+        f"| 仅在修改后出现的数字 | {show(f['numbers_added'])} |",
+        f"| 删除的引用标记 | {show(f['citations_removed'])} |",
+        f"| 新增的引用标记 | {show(f['citations_added'])} |",
+        f"| 【待核】标记 | 修改前 {f['pending_before']} 处，修改后 {f['pending_after']} 处 |",
+        "",
+        "说明：删除整句时，数字和引用随之消失是正常的；新出现的数字和引用必须来自申请人提供的材料，请逐项确认。",
+    ])
 
 
 def compare_markdown(a: dict, b: dict, la: str, lb: str) -> str:
@@ -303,15 +405,19 @@ def main() -> None:
 
     if len(args.files) > 2:
         sys.exit("最多两个文件：修改前、修改后。")
-    results = [analyze(read_text(f), args.top) for f in args.files]
+    raws = [read_text(f) for f in args.files]
+    results = [analyze(raw, args.top) for raw in raws]
+    fid = fidelity(raws[0], raws[1]) if len(raws) == 2 else None
 
     if args.json:
-        payload = results[0] if len(results) == 1 else {"before": results[0], "after": results[1]}
+        payload = results[0] if fid is None else {"before": results[0], "after": results[1], "fidelity": fid}
         print(json.dumps(payload, ensure_ascii=False, indent=2))
-    elif len(results) == 1:
+    elif fid is None:
         print(to_markdown(results[0], args.files[0]))
     else:
         print(compare_markdown(results[0], results[1], args.files[0], args.files[1]))
+        print()
+        print(fidelity_markdown(fid))
 
 
 if __name__ == "__main__":
