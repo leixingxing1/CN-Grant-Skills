@@ -15,7 +15,7 @@
   prompts/cards/README.md    卡片索引
   README.md                  更新 PROMPT_TABLE 标记之间的表格
   templates/                 从 skills/cn-grant-writer/assets/templates/ 同步
-  docs/policy-2026.md        从 skills/cn-grant-compliance/references/policy-2026.md 同步
+  docs/policy-*.md 等         从 skills/cn-grant-compliance/references/ 同步（见 POLICY_FILES）
 
 用法
   python scripts/build_prompts.py           生成全部文件
@@ -33,7 +33,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FUNDS_DIR = ROOT / "skills" / "cn-grant-writer" / "references" / "funds"
 PARTS_DIR = ROOT / "scripts" / "prompt_parts"
 TEMPLATES_SRC = ROOT / "skills" / "cn-grant-writer" / "assets" / "templates"
-POLICY_SRC = ROOT / "skills" / "cn-grant-compliance" / "references" / "policy-2026.md"
+POLICY_DIR = ROOT / "skills" / "cn-grant-compliance" / "references"
+POLICY_FILES = ["policy-2027.md", "policy-2026.md", "quota-rules.md"]
 PROMPTS = ROOT / "prompts"
 CARDS = PROMPTS / "cards"
 README = ROOT / "README.md"
@@ -121,7 +122,7 @@ def fund_block(meta: dict, md: str) -> str:
 
 def full_prompt(meta: dict, body: str) -> str:
     return "\n\n".join([
-        part("role"), part("redlines"), fund_block(meta, clean(body)),
+        part("role"), part("redlines"), part("year-2027"), fund_block(meta, clean(body)),
         part("workflow"), part("worksheet"), part("frameworks"), part("sections"), part("disciplines"),
         part("humanizer"), part("output"), part("opening"),
     ])
@@ -143,7 +144,7 @@ def universal_prompt(funds: list[tuple[dict, str]]) -> str:
         lite = re.sub(r"^#{1,6} 速览\s*\n", "", lite_of(body)).strip()
         details.append(f"### {meta['title']}（{meta['short']}）\n\n{lite}")
     return "\n\n".join([
-        part("role"), part("redlines"), part("router") + "\n\n" + "\n".join(rows),
+        part("role"), part("redlines"), part("year-2027"), part("router") + "\n\n" + "\n".join(rows),
         "## 各类别要点\n\n" + "\n\n".join(details),
         part("workflow"), part("worksheet"), part("frameworks"), part("sections"), part("disciplines"),
         part("humanizer"), part("output"), part("opening-universal"),
@@ -289,8 +290,9 @@ def build() -> tuple[dict[Path, str], list[tuple[str, int, int]]]:
     for src in sorted(TEMPLATES_SRC.glob("*.md")):
         out[ROOT / "templates" / src.name] = read(src)
     out[ROOT / "templates" / "README.md"] = templates_index()
-    out[ROOT / "docs" / "policy-2026.md"] = (
-        f"> {NOTE}源文件：`skills/cn-grant-compliance/references/policy-2026.md`。\n\n" + read(POLICY_SRC))
+    for name in POLICY_FILES:
+        text = re.sub(r"`python scripts/", "`python skills/cn-grant-compliance/scripts/", read(POLICY_DIR / name))
+        out[ROOT / "docs" / name] = f"> {NOTE}源文件：`skills/cn-grant-compliance/references/{name}`。\n\n" + text
     return {p: (c if c.endswith("\n") else c + "\n") for p, c in out.items()}, stats
 
 

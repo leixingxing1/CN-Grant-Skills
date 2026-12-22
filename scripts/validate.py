@@ -97,7 +97,7 @@ def validate_funds_and_cards() -> list[str]:
         if not re.search(r"^# .+$", text, re.M) or "> 适用：" not in text or "~~~~text" not in text:
             errors.append(f"{card.name}：卡片需要标题、“> 适用：”一行和 ~~~~text 代码块")
     for name in ("role", "role-lite", "redlines", "redlines-lite", "workflow", "workflow-lite",
-                 "worksheet", "frameworks", "sections", "disciplines", "humanizer", "output", "output-lite",
+                 "worksheet", "frameworks", "year-2027", "sections", "disciplines", "humanizer", "output", "output-lite",
                  "opening", "opening-universal", "router"):
         if not (bp.PARTS_DIR / f"{name}.md").exists():
             errors.append(f"缺少公共模块 scripts/prompt_parts/{name}.md")

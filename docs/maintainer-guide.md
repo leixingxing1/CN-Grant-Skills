@@ -65,4 +65,5 @@
 - [ ] 生成式人工智能相关规定
 - [ ] 集中接收时间
 - [ ] 各口文件 front matter 的 `version` 字段
-- [ ] `skills/cn-grant-compliance/references/policy-2026.md` 与 `skills/cn-grant-writer/references/policy-snapshot.md` 的内容（如改用新年份文件名，同时更新所有引用）
+- [ ] 新建当年的 `skills/cn-grant-compliance/references/policy-YYYY.md`（可参考 policy-2027.md 的结构），并加入 `scripts/build_prompts.py` 的 `POLICY_FILES`；同步更新 `quota-rules.md`、`scripts/quota_check.py` 中的年份界限，以及 `skills/cn-grant-writer/references/policy-snapshot.md`、`year-2027.md` 和 `scripts/prompt_parts/year-2027.md`
+- [ ] 限项规则和参考文献国家标准是否更新

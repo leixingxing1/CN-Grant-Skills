@@ -13,6 +13,8 @@
 > [!IMPORTANT]
 > This project helps applicants write their **own** proposals. It does not ghost-write or invent references, data or results. The NSFC 2026 notice requires applicants to verify and disclose any use of generative AI and forbids submitting AI-generated proposals or unverified AI content.
 
+Updated for the 2027 application season (as of December 22, 2026): revised NSFC program regulations, the project-fund violation list effective January 1, 2027, quota rules with a self-check script, and the new citation standard GB/T 7714—2025.
+
 ## What it covers
 
 14 funding types (“口”): NSFC Young Scientists Fund (Class C, B, A), General Program, Regional Fund, Key Program, Joint Funds, Doctoral Student Program; National Social Science Fund; MOE Humanities and Social Sciences; provincial natural science funds; postdoctoral funds; MOST National Key R&D Program; MIIT “open competition” (揭榜挂帅) and industrial programs.
@@ -34,9 +36,9 @@
 | Skill | Purpose |
 |---|---|
 | `cn-grant-writer` | Main skill: identify the funding type, build the research-question worksheet, draft each section against the current official outline, audit the argument chain |
-| `cn-grant-reviewer` | Simulated peer review with type-specific criteria, graded issues and rewrite suggestions |
+| `cn-grant-reviewer` | Simulated peer review, panel discussion and defence Q&A based on official criteria, graded issues and rewrite suggestions |
 | `cn-grant-humanizer` | Removes boilerplate and “AI-style” patterns (38 types) with a five-pass, theory-grounded protocol while preserving facts; includes a local self-check and fidelity-check script. It does not promise to pass any AI detector |
-| `cn-grant-compliance` | Formal checks, AI-use disclosure drafts, reference verification |
+| `cn-grant-compliance` | 2027 changes, quota self-check script, formal checks, AI-use disclosure, ethics, budget, reference verification |
 | `cn-grant-figures` | Mermaid roadmaps and Gantt charts (PNG/SVG/PDF) |
 
 Rules are kept in `skills/` (single source of truth); `scripts/build_prompts.py` regenerates all copy-paste prompts. MIT licensed. Rules are current as of December 2026; always follow the official notice of the application year.
