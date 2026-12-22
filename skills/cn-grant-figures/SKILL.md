@@ -3,7 +3,8 @@ name: cn-grant-figures
 description: 为基金申请书设计和生成图表，包括技术路线图、研究框架图、科学问题与假说示意图、机制图、研究内容关系图、管理学概念模型、课题分解结构图、风险与备选决策图、年度计划甘特图，并检查前期结果组图是否规范。依据数据墨水比、格式塔原则和色盲友好配色等可视化原则给出设计方案，提供12个可直接渲染的Mermaid模板和两个Python脚本，一个把研究内容JSON转为Mermaid技术路线图（可选方向与配色），一个把年度计划转为高清甘特图（PNG、SVG、PDF，自动适配中文字体，支持色盲友好与灰度打印）。用户要画技术路线图、框架图、甘特图、示意图、概念模型，或检查图表是否规范时使用。
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
+  updated: "2026-12-22"
 ---
 
 # 申请书图表（cn-grant-figures）
@@ -89,7 +90,7 @@ metadata:
 | 文件 | 内容 |
 |---|---|
 | references/visual-principles.md | 数据墨水比、格式塔原则、视觉层级、色盲友好配色、字体、版式与导出 |
-| references/figure-types.md | 各类图的用途与规范、前期结果组图规范、常见问题 |
+| references/figure-types.md | 各类图的用途与规范、前期结果组图规范、答辩用图、常见问题 |
 | references/style-guide.md | 技术路线图与甘特图的简明设计要点 |
 | references/mermaid-templates.md | 12个 Mermaid 模板 |
 | scripts/roadmap_to_mermaid.py | 研究内容 JSON 转 Mermaid 技术路线图 |

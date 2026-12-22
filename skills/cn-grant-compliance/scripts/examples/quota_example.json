@@ -1,0 +1,20 @@
+{
+  "year": 2027,
+  "person": {
+    "name": "示例申请人（虚构）",
+    "gender": "男",
+    "birth": "1993-05-01",
+    "senior_title": false,
+    "postdoc": false,
+    "graduate": "无",
+    "regional_awards_since_2016": 0,
+    "apply_nssfc_same_year": false
+  },
+  "ongoing": [
+    {"type": "面上", "role": "参与", "approved": 2024, "end": 2028}
+  ],
+  "past_lead": [],
+  "apply": [
+    {"type": "青C", "role": "申请人"}
+  ]
+}

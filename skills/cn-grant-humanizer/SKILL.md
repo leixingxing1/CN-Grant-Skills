@@ -3,7 +3,8 @@ name: cn-grant-humanizer
 description: 中文学术文本与基金申请书的去模板腔、去“AI味”改写与语体校准。依据学术语体、元话语与措辞校准、主位推进、衔接与连贯、欧化中文批评等理论，识别空泛开场、段尾口号、无源断言、夸大用语、强行三连、对比套话、连接词堆砌、欧化句式、证据与措辞错配等38类模式，按结构、句子、词汇、校准、保真五遍法逐层修改，严格保持数字、引用编号和结论强度不变，输出修改对照表、待核清单和保真核对结果，并可用本地脚本做模板腔自检和改写前后比对。用户说降AI味、去AI味、降AIGC、太像AI写的、读起来太套路、润色、去套话、改得更学术时使用。不承诺通过任何AI检测器。
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
+  updated: "2026-12-22"
 ---
 
 # 去模板腔与语体校准（cn-grant-humanizer）
@@ -60,7 +61,9 @@ metadata:
 - 自检：`python scripts/ai_tells_check.py 文件路径`，输出各类模式的数量、密度、问题句、限定语与强化语统计、句长统计和模板腔指数。
 - 对比与保真核对：`python scripts/ai_tells_check.py 修改前.md 修改后.md`，除指数变化外，还列出只在修改前或只在修改后出现的数字、引用标记，以及【待核】标记数量。删除整句时数字随之消失是正常的；新出现的数字和引用必须来自申请人提供的材料。
 
-脚本是启发式统计，不是AI检测器；需要语义判断的模式（如F6长定语、E3三处复述）仍靠人工识别。
+- 全文一致性：`python scripts/consistency_check.py 文件路径 --terms 术语表 --keywords 关键词 --limit 7000`，提示三处复述（E3）、术语漂移（D4）、题目关键词没有落实、字数超限等问题，术语表格式见 scripts/examples/terms.txt。
+
+脚本是启发式统计，不是AI检测器；需要语义判断的模式（如F6长定语）仍靠人工识别。
 
 ## 七、不要做的事
 
@@ -88,3 +91,4 @@ metadata:
 | references/examples.md | 9组改写示例 |
 | references/detectors.md | AIGC检测的现实情况与建议 |
 | scripts/ai_tells_check.py | 模板腔自检与保真核对脚本 |
+| scripts/consistency_check.py | 全文一致性检查：三处复述、术语漂移、关键词落实、字数上限 |
