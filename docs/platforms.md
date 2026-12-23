@@ -4,9 +4,9 @@
 
 适用于 DeepSeek、Kimi、豆包、通义千问、智谱清言、腾讯元宝、文心、ChatGPT、Claude、Gemini 等。
 
-1. 在 [Prompt 索引](../prompts/README.md) 中打开对应口，复制“完整版”；
+1. 打开网页写作台（仓库根目录 `index.html`，或发布后的 GitHub Pages），选口、选学科、填材料，点“复制 Prompt”；也可以在 [Prompt 索引](../prompts/README.md) 里直接复制；
 2. 新建对话，粘贴后发送；
-3. 按开场提示发送你的材料。
+3. 没填材料的，按它的提问补充。
 
 建议：
 
@@ -20,12 +20,12 @@
 适用于扣子（Coze）、Dify、GPTs，以及其他支持“系统提示词／人设”的平台。
 
 - 把对应口的 Prompt 粘贴到“人设与回复逻辑”或系统提示词中。
-- 部分平台对指令长度有上限（例如 GPTs 的指令约为 8000 字符），这时用“精简版”（控制在约 7500 字以内），并把 `skills/cn-grant-writer/references/` 中需要的文件（口文件、章节指南、学部画像）作为知识库上传。
+- 部分平台对指令长度有上限（例如 GPTs 的指令约为 8000 字符），这时用“精简版”（控制在约 7500 字以内），并把 `skills/cn-grant-writer/references/` 中需要的文件（口文件、`disciplines/` 中你的学科档案、章节指南）作为知识库上传。
 - 想做一个覆盖所有口的智能体，用 [通用入口](../prompts/00-universal.md)，平台允许的话再把全部口文件作为知识库。
 
 ## 三、读取 SKILL.md 的智能体和编程工具
 
-一条命令安装（需要 Node.js），工具会自动识别 `skills/` 中的 5 个技能：
+一条命令安装（需要 Node.js），工具会自动识别 `skills/` 中的 <!--N:skills-->7<!--/N--> 个技能：
 
 ```bash
 npx skills add YOUR_GITHUB_ID/cn-grant-skills
@@ -67,6 +67,10 @@ npx skills add YOUR_GITHUB_ID/cn-grant-skills
 
 | 脚本 | 用途 | 依赖 |
 |---|---|---|
-| `skills/cn-grant-humanizer/scripts/ai_tells_check.py` | 模板腔自检，支持修改前后对比 | 标准库（读 docx 需 python-docx） |
+| `skills/cn-grant-strategy/scripts/landscape.py` | 分析你检索到的已立项项目，找出最相似的几项 | 标准库 |
+| `skills/cn-grant-resubmit/scripts/diff_proposals.py` | 新旧两版对比，提示换皮重投 | 标准库（读 docx 需 python-docx） |
+| `skills/cn-grant-humanizer/scripts/consistency_check.py` | 全文一致性：同义重复、术语漂移、字数上限 | 标准库 |
+| `skills/cn-grant-compliance/scripts/quota_check.py` | 限项与资格自查 | 标准库 |
+| `skills/cn-grant-humanizer/scripts/ai_tells_check.py` | AI味与防御性写作自检，支持修改前后对比 | 标准库（读 docx 需 python-docx） |
 | `skills/cn-grant-figures/scripts/gantt.py` | 年度计划甘特图 | matplotlib |
 | `skills/cn-grant-figures/scripts/roadmap_to_mermaid.py` | 研究内容转技术路线图 | 标准库 |

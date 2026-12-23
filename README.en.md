@@ -4,41 +4,48 @@
 
 # CN-Grant-Skills
 
-**Write Chinese research grant proposals by funding type: one worksheet for the whole argument, three reviews before submission.**
+**Decide whether the idea is worth writing up, then write it well.**
 
-[中文](README.md) · [Prompts](prompts/README.md) · [Skills](#skills) · [Example](examples/qnc-demo/)
+<!--N:prompts-->168<!--/N--> copy-paste prompts and <!--N:skills-->7<!--/N--> Agent Skills for Chinese research grant proposals: NSFC, NSSFC, Ministry of Education, provincial funds, postdoctoral funds and mission-oriented programmes. The prompts are written in Chinese, because the proposals are.
+
+[简体中文](README.md)
+
+<a href="https://YOUR_GITHUB_ID.github.io/cn-grant-skills/"><img src="assets/workbench.png" alt="The writing workbench: pick a programme and a discipline, add your notes, copy the prompt" width="90%"></a>
 
 </div>
 
-> [!IMPORTANT]
-> This project helps applicants write their **own** proposals. It does not ghost-write or invent references, data or results. The NSFC 2026 notice requires applicants to verify and disclose any use of generative AI and forbids submitting AI-generated proposals or unverified AI content.
+## Quick start
 
-Updated for the 2027 application season (as of December 22, 2026): revised NSFC program regulations, the project-fund violation list effective January 1, 2027, quota rules with a self-check script, and the new citation standard GB/T 7714—2025.
+1. Open the [workbench](https://YOUR_GITHUB_ID.github.io/cn-grant-skills/) (or double-click `index.html`), then pick your programme and discipline.
+2. Copy the prompt and paste it into any LLM.
+3. Add a few lines about your idea, draft or reviewer comments. The model first strips AI-style boilerplate and defensive hedging, then works from there.
+
+For tools that read `SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI and others):
+
+```bash
+npx skills add YOUR_GITHUB_ID/cn-grant-skills
+```
 
 ## What it covers
 
-14 funding types (“口”): NSFC Young Scientists Fund (Class C, B, A), General Program, Regional Fund, Key Program, Joint Funds, Doctoral Student Program; National Social Science Fund; MOE Humanities and Social Sciences; provincial natural science funds; postdoctoral funds; MOST National Key R&D Program; MIIT “open competition” (揭榜挂帅) and industrial programs.
+- **<!--N:funds-->14<!--/N--> programmes and <!--N:disciplines-->29<!--/N--> discipline profiles.** Each profile lists hard eligibility rules, what a good question looks like, design requirements and common reasons for losing points. Social science profiles follow the 2026 NSSFC subject codes; mission-oriented profiles focus on how to write verifiable targets.
+- **<!--N:cards-->21<!--/N--> single-task cards** for titles, abstracts, innovation claims, mock review, resubmission and more.
+- **2027 season notes** checked against official documents available on 22 December 2026. The 2027 NSFC guide had not been published at that date.
 
-## Three ways to use it
+## Skills
 
-1. **Any chat model**: open a funding type in [prompts/](prompts/README.md), copy the code block, paste it as your first message (works with DeepSeek, Kimi, Doubao, Qwen, GLM, ChatGPT, Claude, Gemini, …).
-2. **Agent tools** (Claude Code, Codex, Cursor, Gemini CLI, Qwen Code, …):
-   ```bash
-   npx skills add YOUR_GITHUB_ID/cn-grant-skills
-   ```
-   or in Claude Code: `/plugin marketplace add YOUR_GITHUB_ID/cn-grant-skills`, then `/plugin install cn-grant-skills@cn-grant-skills`.
-3. **Claude apps**: enable code execution, then Customize → Skills → “+” → Upload a skill, and upload the zips in [`dist/claude-ai/`](dist/claude-ai/).
-
-<a id="skills"></a>
-
-## Five skills
-
-| Skill | Purpose |
+| Skill | Use it to |
 |---|---|
-| `cn-grant-writer` | Main skill: identify the funding type, build the research-question worksheet, draft each section against the current official outline, audit the argument chain |
-| `cn-grant-reviewer` | Simulated peer review, panel discussion and defence Q&A based on official criteria, graded issues and rewrite suggestions |
-| `cn-grant-humanizer` | Removes boilerplate and “AI-style” patterns (38 types) with a five-pass, theory-grounded protocol while preserving facts; includes a local self-check and fidelity-check script. It does not promise to pass any AI detector |
-| `cn-grant-compliance` | 2027 changes, quota self-check script, formal checks, AI-use disclosure, ethics, budget, reference verification |
-| `cn-grant-figures` | Mermaid roadmaps and Gantt charts (PNG/SVG/PDF) |
+| `cn-grant-strategy` | Test the idea before writing: topic check, narrowing the question, novelty and funded-project analysis, targeting, one-page concept |
+| `cn-grant-writer` | Draft and revise each section from one shared worksheet |
+| `cn-grant-reviewer` | Run mock mail review, panel review and defence |
+| `cn-grant-humanizer` | Remove AI-style boilerplate and defensive writing (<!--N:patterns-->48<!--/N--> patterns), with local check scripts |
+| `cn-grant-compliance` | Check quotas, format, ethics, budget and AI-use disclosure |
+| `cn-grant-figures` | Make roadmaps and Gantt charts |
+| `cn-grant-resubmit` | Decode reviewer comments, choose a path and plan substantive changes |
 
-Rules are kept in `skills/` (single source of truth); `scripts/build_prompts.py` regenerates all copy-paste prompts. MIT licensed. Rules are current as of December 2026; always follow the official notice of the application year.
+## Limits
+
+This project assists applicants. It does not ghost-write proposals, invent references or data, or promise funding. NSFC's 2026 notice requires applicants to disclose generative AI use and prohibits proposals generated directly by AI. Always check the current official guide. See [DISCLAIMER.md](DISCLAIMER.md).
+
+MIT License
