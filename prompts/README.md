@@ -1,30 +1,74 @@
 # Prompt 索引
 
-复制即用：点开类别 → 复制代码块 → 粘贴为对话的第一条消息。每个页面都有完整版和精简版。
+点开 → 复制 → 粘贴成对话的第一条消息。想边选边填，用网页写作台：下载仓库后双击根目录的 `index.html`，或打开发布后的 GitHub Pages 地址。
 
-## 按口（资助类别）
+## 自然科学、工程、医学和管理
 
-| 资助类别 | 一键复制 | 正文结构 |
+| 学科 | 青C | 面上 | 地区 | 青A／青B | 重点 | 联合基金 | 博士生项目 | 省基金 | 博士后基金 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 医学：疾病机制与基础 | [打开](nsfc-qn-c/medicine-basic.md) | [打开](nsfc-mianshang/medicine-basic.md) | [打开](nsfc-diqu/medicine-basic.md) | [打开](nsfc-qn-ab/medicine-basic.md) | [打开](nsfc-zhongdian/medicine-basic.md) | [打开](nsfc-lianhe/medicine-basic.md) | [打开](nsfc-xuesheng/medicine-basic.md) | [打开](provincial-nsf/medicine-basic.md) | [打开](postdoc/medicine-basic.md) |
+| 医学：临床与人群 | [打开](nsfc-qn-c/medicine-clinical.md) | [打开](nsfc-mianshang/medicine-clinical.md) | [打开](nsfc-diqu/medicine-clinical.md) | [打开](nsfc-qn-ab/medicine-clinical.md) | [打开](nsfc-zhongdian/medicine-clinical.md) | [打开](nsfc-lianhe/medicine-clinical.md) | [打开](nsfc-xuesheng/medicine-clinical.md) | [打开](provincial-nsf/medicine-clinical.md) | [打开](postdoc/medicine-clinical.md) |
+| 医学：中医药与药学 | [打开](nsfc-qn-c/medicine-tcm-pharm.md) | [打开](nsfc-mianshang/medicine-tcm-pharm.md) | [打开](nsfc-diqu/medicine-tcm-pharm.md) | [打开](nsfc-qn-ab/medicine-tcm-pharm.md) | [打开](nsfc-zhongdian/medicine-tcm-pharm.md) | [打开](nsfc-lianhe/medicine-tcm-pharm.md) | [打开](nsfc-xuesheng/medicine-tcm-pharm.md) | [打开](provincial-nsf/medicine-tcm-pharm.md) | [打开](postdoc/medicine-tcm-pharm.md) |
+| 生命：分子、细胞与遗传 | [打开](nsfc-qn-c/life-molecular.md) | [打开](nsfc-mianshang/life-molecular.md) | [打开](nsfc-diqu/life-molecular.md) | [打开](nsfc-qn-ab/life-molecular.md) | [打开](nsfc-zhongdian/life-molecular.md) | [打开](nsfc-lianhe/life-molecular.md) | [打开](nsfc-xuesheng/life-molecular.md) | [打开](provincial-nsf/life-molecular.md) | [打开](postdoc/life-molecular.md) |
+| 生命：农林牧渔与食品 | [打开](nsfc-qn-c/life-agri.md) | [打开](nsfc-mianshang/life-agri.md) | [打开](nsfc-diqu/life-agri.md) | [打开](nsfc-qn-ab/life-agri.md) | [打开](nsfc-zhongdian/life-agri.md) | [打开](nsfc-lianhe/life-agri.md) | [打开](nsfc-xuesheng/life-agri.md) | [打开](provincial-nsf/life-agri.md) | [打开](postdoc/life-agri.md) |
+| 生命：生态学 | [打开](nsfc-qn-c/life-eco.md) | [打开](nsfc-mianshang/life-eco.md) | [打开](nsfc-diqu/life-eco.md) | [打开](nsfc-qn-ab/life-eco.md) | [打开](nsfc-zhongdian/life-eco.md) | [打开](nsfc-lianhe/life-eco.md) | [打开](nsfc-xuesheng/life-eco.md) | [打开](provincial-nsf/life-eco.md) | [打开](postdoc/life-eco.md) |
+| 化学 | [打开](nsfc-qn-c/chemistry.md) | [打开](nsfc-mianshang/chemistry.md) | [打开](nsfc-diqu/chemistry.md) | [打开](nsfc-qn-ab/chemistry.md) | [打开](nsfc-zhongdian/chemistry.md) | [打开](nsfc-lianhe/chemistry.md) | [打开](nsfc-xuesheng/chemistry.md) | [打开](provincial-nsf/chemistry.md) | [打开](postdoc/chemistry.md) |
+| 工材：材料 | [打开](nsfc-qn-c/materials.md) | [打开](nsfc-mianshang/materials.md) | [打开](nsfc-diqu/materials.md) | [打开](nsfc-qn-ab/materials.md) | [打开](nsfc-zhongdian/materials.md) | [打开](nsfc-lianhe/materials.md) | [打开](nsfc-xuesheng/materials.md) | [打开](provincial-nsf/materials.md) | [打开](postdoc/materials.md) |
+| 工材：工程 | [打开](nsfc-qn-c/engineering.md) | [打开](nsfc-mianshang/engineering.md) | [打开](nsfc-diqu/engineering.md) | [打开](nsfc-qn-ab/engineering.md) | [打开](nsfc-zhongdian/engineering.md) | [打开](nsfc-lianhe/engineering.md) | [打开](nsfc-xuesheng/engineering.md) | [打开](provincial-nsf/engineering.md) | [打开](postdoc/engineering.md) |
+| 信息：计算机与人工智能 | [打开](nsfc-qn-c/info-ai.md) | [打开](nsfc-mianshang/info-ai.md) | [打开](nsfc-diqu/info-ai.md) | [打开](nsfc-qn-ab/info-ai.md) | [打开](nsfc-zhongdian/info-ai.md) | [打开](nsfc-lianhe/info-ai.md) | [打开](nsfc-xuesheng/info-ai.md) | [打开](provincial-nsf/info-ai.md) | [打开](postdoc/info-ai.md) |
+| 信息：电子、光学与通信 | [打开](nsfc-qn-c/info-eecs.md) | [打开](nsfc-mianshang/info-eecs.md) | [打开](nsfc-diqu/info-eecs.md) | [打开](nsfc-qn-ab/info-eecs.md) | [打开](nsfc-zhongdian/info-eecs.md) | [打开](nsfc-lianhe/info-eecs.md) | [打开](nsfc-xuesheng/info-eecs.md) | [打开](provincial-nsf/info-eecs.md) | [打开](postdoc/info-eecs.md) |
+| 数理 | [打开](nsfc-qn-c/math-physics.md) | [打开](nsfc-mianshang/math-physics.md) | [打开](nsfc-diqu/math-physics.md) | [打开](nsfc-qn-ab/math-physics.md) | [打开](nsfc-zhongdian/math-physics.md) | [打开](nsfc-lianhe/math-physics.md) | [打开](nsfc-xuesheng/math-physics.md) | [打开](provincial-nsf/math-physics.md) | [打开](postdoc/math-physics.md) |
+| 地学 | [打开](nsfc-qn-c/earth.md) | [打开](nsfc-mianshang/earth.md) | [打开](nsfc-diqu/earth.md) | [打开](nsfc-qn-ab/earth.md) | [打开](nsfc-zhongdian/earth.md) | [打开](nsfc-lianhe/earth.md) | [打开](nsfc-xuesheng/earth.md) | [打开](provincial-nsf/earth.md) | [打开](postdoc/earth.md) |
+| 管理科学部 | [打开](nsfc-qn-c/management.md) | [打开](nsfc-mianshang/management.md) | [打开](nsfc-diqu/management.md) | [打开](nsfc-qn-ab/management.md) | [打开](nsfc-zhongdian/management.md) | [打开](nsfc-lianhe/management.md) | [打开](nsfc-xuesheng/management.md) | [打开](provincial-nsf/management.md) | [打开](postdoc/management.md) |
+| 交叉科学部 | [打开](nsfc-qn-c/interdisciplinary.md) | — | — | [打开](nsfc-qn-ab/interdisciplinary.md) | — | — | — | — | — |
+
+## 人文社科
+
+| 学科 | 国社科 | 教育部人文社科 | 博士后基金 |
+|---|:-:|:-:|:-:|
+| 马克思主义理论、党史党建 | [打开](nssfc/ss-marxism.md) | [打开](moe-hss/ss-marxism.md) | [打开](postdoc/ss-marxism.md) |
+| 哲学、宗教学、古典学 | [打开](nssfc/ss-philosophy.md) | [打开](moe-hss/ss-philosophy.md) | [打开](postdoc/ss-philosophy.md) |
+| 经济学、统计学 | [打开](nssfc/ss-economics.md) | [打开](moe-hss/ss-economics.md) | [打开](postdoc/ss-economics.md) |
+| 法学、政治学、国际问题 | [打开](nssfc/ss-law-politics.md) | [打开](moe-hss/ss-law-politics.md) | [打开](postdoc/ss-law-politics.md) |
+| 社会学、人口学、民族学 | [打开](nssfc/ss-sociology.md) | [打开](moe-hss/ss-sociology.md) | [打开](postdoc/ss-sociology.md) |
+| 历史学、考古学 | [打开](nssfc/ss-history.md) | [打开](moe-hss/ss-history.md) | [打开](postdoc/ss-history.md) |
+| 文学、语言学 | [打开](nssfc/ss-literature.md) | [打开](moe-hss/ss-literature.md) | [打开](postdoc/ss-literature.md) |
+| 新闻传播、信息资源管理 | [打开](nssfc/ss-media-info.md) | [打开](moe-hss/ss-media-info.md) | [打开](postdoc/ss-media-info.md) |
+| 管理学、体育学 | [打开](nssfc/ss-management.md) | [打开](moe-hss/ss-management.md) | [打开](postdoc/ss-management.md) |
+
+## 任务型项目
+
+| 学科 | 重点研发 | 工信部揭榜挂帅 | 产业专项 |
+|---|:-:|:-:|:-:|
+| 材料与先进制造 | [打开](most-nkrd/tech-manufacturing.md) | [打开](miit-jbgs/tech-manufacturing.md) | [打开](miit-industrial-base/tech-manufacturing.md) |
+| 能源与动力 | [打开](most-nkrd/tech-energy.md) | [打开](miit-jbgs/tech-energy.md) | [打开](miit-industrial-base/tech-energy.md) |
+| 信息技术、人工智能与芯片 | [打开](most-nkrd/tech-ict.md) | [打开](miit-jbgs/tech-ict.md) | [打开](miit-industrial-base/tech-ict.md) |
+| 生物医药与健康 | [打开](most-nkrd/tech-bio.md) | [打开](miit-jbgs/tech-bio.md) | [打开](miit-industrial-base/tech-bio.md) |
+| 农业食品与资源环境 | [打开](most-nkrd/tech-agri-env.md) | — | — |
+
+## 按口浏览
+
+| 资助类别 | 打开 | 可选学科版 |
 |---|---|---|
-| 🧭 不确定选哪个 | [通用入口](00-universal.md) | 先帮你确认类别，再按对应提纲写作 |
-| 🌱 国家自然科学基金 · 青年科学基金项目（C类） | [青C](nsfc-qn-c.md) | 三段式（2026版提纲）：立项依据｜研究内容｜研究基础，正文原则上不超过30页；2027年以系统提纲为准 |
-| 🌳 国家自然科学基金 · 面上项目 | [面上](nsfc-mianshang.md) | 三段式（2026版提纲）：立项依据｜研究内容｜研究基础，正文原则上不超过30页；2027年以系统提纲为准 |
-| 🏔️ 国家自然科学基金 · 地区科学基金项目 | [地区](nsfc-diqu.md) | 以系统内地区项目提纲为准（多沿用“立项依据与研究内容｜研究基础与工作条件｜其他需要说明的情况”） |
-| 🏅 国家自然科学基金 · 青年科学基金项目（A类／B类） | [青A／青B](nsfc-qn-ab.md) | 人才类提纲，以系统内当年撰写提纲为准：学术成绩与贡献｜拟开展研究工作｜研究条件 |
-| 🎯 国家自然科学基金 · 重点项目 | [重点](nsfc-zhongdian.md) | 以系统内重点项目提纲为准（多为经典结构，篇幅明显长于面上） |
-| 🤝 国家自然科学基金 · 联合基金项目 | [联合基金](nsfc-lianhe.md) | 以系统内联合基金提纲为准；必须逐条回应指南研究方向中的需求与要求 |
-| 🎓 国家自然科学基金 · 青年学生基础研究项目（博士研究生） | [博士生项目](nsfc-xuesheng.md) | 以系统内当年提纲为准；核心是研究问题、方案、可行性与本人基础 |
-| 📜 国家社会科学基金 · 年度项目（重点／一般／青年／西部） | [国社科](nssfc.md) | 课题论证（申请书与活页一致，匿名，不超过7000字且含图表）：选题说明｜选题依据｜研究内容｜创新之处｜预期成果｜参考文献；另填研究基础 |
-| 🏛️ 教育部人文社会科学研究一般项目（规划基金／青年基金等） | [教育部人文社科](moe-hss.md) | 以当年《申请评审书》为准；核心为课题论证：现状述评与价值｜目标内容与重点难点｜思路方法与可行性｜创新之处｜预期成果｜参考文献 |
-| 🗺️ 省／市自然科学基金（通用适配） | [省基金](provincial-nsf.md) | 各省提纲不同：多数参照国自然逻辑（科学意义与关键科学问题｜目标｜内容方案进度｜创新｜基础条件｜预期结果｜参考文献），部分规定分段字数 |
-| 🧪 中国博士后科学基金及各类博士后／青年人才小额项目（通用） | [博士后基金](postdoc.md) | 以当年申报系统和通知为准；核心通常是：研究项目的意义与创新｜研究内容与计划｜可行性与本人基础｜预期成果 |
-| 🚀 科技部 · 国家重点研发计划（项目／课题／青年科学家项目） | [重点研发](most-nkrd.md) | 申报书正文常见八部分：现状及趋势｜研究目标及内容（含考核指标、课题分解）｜单位研究基础｜进度安排｜组织实施、保障与风险｜研究团队｜经费预算｜指南要求的附件 |
-| 🏭 工业和信息化部 · 工业和信息化领域创新任务揭榜挂帅 | [工信部揭榜挂帅](miit-jbgs.md) | 2026年申报材料模板常见内容：项目简介｜现有基础及进展｜联合单位简介（每家不超过1000字）｜重点指标表；省级模板可能另有技术属性与指标对比要求 |
-| ⚙️ 工业和信息化部 · 产业基础再造和制造业高质量发展专项等（项目申请报告类） | [产业专项](miit-industrial-base.md) | 以当年招标或申报文件为准；常见为项目申请报告：项目概述｜单位情况｜必要性与市场分析｜建设或攻关内容与技术方案｜实施条件｜投资估算与资金筹措｜效益分析｜风险与进度 |
+| 🧭 不确定选哪个 | [通用入口](00-universal.md) | — |
+| 🌱 国家自然科学基金 · 青年科学基金项目（C类） | [青C](nsfc-qn-c.md) | 15 个 |
+| 🌳 国家自然科学基金 · 面上项目 | [面上](nsfc-mianshang.md) | 14 个 |
+| 🏔️ 国家自然科学基金 · 地区科学基金项目 | [地区](nsfc-diqu.md) | 14 个 |
+| 🏅 国家自然科学基金 · 青年科学基金项目（A类／B类） | [青A／青B](nsfc-qn-ab.md) | 15 个 |
+| 🎯 国家自然科学基金 · 重点项目 | [重点](nsfc-zhongdian.md) | 14 个 |
+| 🤝 国家自然科学基金 · 联合基金项目 | [联合基金](nsfc-lianhe.md) | 14 个 |
+| 🎓 国家自然科学基金 · 青年学生基础研究项目（博士研究生） | [博士生项目](nsfc-xuesheng.md) | 14 个 |
+| 📜 国家社会科学基金 · 年度项目（重点／一般／青年／西部） | [国社科](nssfc.md) | 9 个 |
+| 🏛️ 教育部人文社会科学研究一般项目（规划基金／青年基金等） | [教育部人文社科](moe-hss.md) | 9 个 |
+| 🗺️ 省／市自然科学基金（通用适配） | [省基金](provincial-nsf.md) | 14 个 |
+| 🧪 中国博士后科学基金及各类博士后／青年人才小额项目（通用） | [博士后基金](postdoc.md) | 23 个 |
+| 🚀 科技部 · 国家重点研发计划（项目／课题／青年科学家项目） | [重点研发](most-nkrd.md) | 5 个 |
+| 🏭 工业和信息化部 · 工业和信息化领域创新任务揭榜挂帅 | [工信部揭榜挂帅](miit-jbgs.md) | 4 个 |
+| ⚙️ 工业和信息化部 · 产业基础再造和制造业高质量发展专项等（项目申请报告类） | [产业专项](miit-industrial-base.md) | 4 个 |
 
 ## 单任务卡片
 
-只想处理申请书的某一部分时，用这些更短的 Prompt。
+只处理某一步或某一节时用。
 
 | 卡片 | 什么时候用 |
 |---|---|
@@ -37,7 +81,7 @@
 | [07 · 创新点四要素改写](cards/07-innovation.md) | 创新点写成了工作量，或只有“首次”“国际领先”时 |
 | [08 · 研究基础与可行性补强](cards/08-feasibility.md) | 可行性写成了“扎实基础、丰富经验”的套话，需要换成证据时 |
 | [09 · 函评模拟（快速版）](cards/09-review.md) | 提交前想知道评审会抓住哪些问题时 |
-| [10 · 去模板腔](cards/10-humanize.md) | 文字套话多、“AI味”重，读起来像模板时 |
+| [10 · 清洗草稿（去AI味、去防御性写作）](cards/10-clean-draft.md) | 旧本子、别处生成的段落或自己的初稿，先洗一遍再改 |
 | [11 · 生成式人工智能使用说明](cards/11-ai-declaration.md) | 按国自然2026年通告等要求，如实声明和标识AI使用情况时 |
 | [12 · 篇幅压缩](cards/12-compress.md) | 正文超出页数或字数限制时（如国自然面上、青C正文原则上不超过30页） |
 | [13 · 考核指标表（重点研发、揭榜挂帅）](cards/13-indicators.md) | 国家重点研发计划、工信部揭榜挂帅等需要可考核指标的申报 |
@@ -45,6 +89,10 @@
 | [15 · 2027年变化核对](cards/15-year-2027.md) | 准备2027年申请，想确认资格、写法和材料有没有跟上新规定时 |
 | [16 · 答辩模拟](cards/16-defense.md) | 国自然青B、重点、联合基金等进入会评必须答辩，或想提前演练提问时 |
 | [17 · 国自然限项自查](cards/17-quota.md) | 不确定自己能不能申请、会不会超项时（也可以运行仓库中的限项自查脚本） |
+| [18 · 选题体检（值不值得写）](cards/18-topic-check.md) | 只有方向或刚有题目，动笔之前；想提高命中率，先做这张 |
+| [19 · 学科硬规则核查](cards/19-discipline-check.md) | 动笔前或提交前，确认选题和代码没有踩本学科的不受理条目 |
+| [20 · 一页纸提案](cards/20-one-pager.md) | 写三十页之前，先用一页纸请同行挑毛病 |
+| [21 · 落选复盘与重投](cards/21-resubmit.md) | 拿到评审意见之后，决定明年怎么改 |
 
 ---
 
