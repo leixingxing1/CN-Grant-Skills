@@ -10,20 +10,20 @@
 
 [简体中文](README.md)
 
-<a href="https://YOUR_GITHUB_ID.github.io/cn-grant-skills/"><img src="assets/workbench.png" alt="The writing workbench: pick a programme and a discipline, add your notes, copy the prompt" width="90%"></a>
+<a href="https://leixingxing1.github.io/CN-Grant-Skills/"><img src="assets/workbench.png" alt="The writing workbench: pick a programme and a discipline, add your notes, copy the prompt" width="90%"></a>
 
 </div>
 
 ## Quick start
 
-1. Open the [workbench](https://YOUR_GITHUB_ID.github.io/cn-grant-skills/) (or double-click `index.html`), then pick your programme and discipline.
+1. Open the [workbench](https://leixingxing1.github.io/CN-Grant-Skills/), then pick your programme and discipline. If it does not load, download [index.html](index.html) and double-click it.
 2. Copy the prompt and paste it into any LLM.
 3. Add a few lines about your idea, draft or reviewer comments. The model first strips AI-style boilerplate and defensive hedging, then works from there.
 
 For tools that read `SKILL.md` (Claude Code, Codex, Cursor, Gemini CLI and others):
 
 ```bash
-npx skills add YOUR_GITHUB_ID/cn-grant-skills
+npx skills add leixingxing1/CN-Grant-Skills
 ```
 
 ## What it covers

@@ -15,9 +15,9 @@
 
 [快速开始](#quickstart) · [写作](#writing) · [提高命中率](#hit-rate) · [按口找 Prompt](#prompts) · [七个技能](#skills) · [常见问题](#faq) · [English](README.en.md)
 
-<a href="https://YOUR_GITHUB_ID.github.io/cn-grant-skills/"><img src="assets/workbench.png" alt="基金本子写作台：选口、选学科、填材料、复制 Prompt" width="92%"></a>
+<a href="https://leixingxing1.github.io/CN-Grant-Skills/"><img src="assets/workbench.png" alt="基金本子写作台：选口、选学科、填材料、复制 Prompt" width="92%"></a>
 
-**[打开网页写作台](https://YOUR_GITHUB_ID.github.io/cn-grant-skills/)**：选口、选学科、填材料、一键复制。不安装、不注册，内容只留在你自己的浏览器里。<br>也可以下载仓库，双击根目录的 `index.html`。
+**[打开网页写作台](https://leixingxing1.github.io/CN-Grant-Skills/)**：选口、选学科、填材料、一键复制。不安装、不注册，内容只留在你自己的浏览器里。<br>网页打不开时，下载 [index.html](index.html)（点页面右上角的下载按钮），双击就能用。
 
 </div>
 
@@ -27,7 +27,7 @@
 
 **第一次用，三步就够。**
 
-1. **选口和学科**：在[写作台](https://YOUR_GITHUB_ID.github.io/cn-grant-skills/)里选，或在[下面的表格](#prompts)里点开。
+1. **选口和学科**：在[写作台](https://leixingxing1.github.io/CN-Grant-Skills/)里选，或在[下面的表格](#prompts)里点开。
 2. **复制 Prompt，粘贴给大模型**：DeepSeek、Kimi、豆包、通义千问、智谱清言、腾讯元宝、ChatGPT、Claude、Gemini 都可以。
 3. **把材料接在后面一起发**：照这个格式写几句，空着的它会来问你。
 
@@ -63,14 +63,7 @@
 需要 Node.js：
 
 ```bash
-npx skills add YOUR_GITHUB_ID/cn-grant-skills
-```
-
-Claude Code 也可以从插件市场安装：
-
-```text
-/plugin marketplace add YOUR_GITHUB_ID/cn-grant-skills
-/plugin install cn-grant-skills@cn-grant-skills
+npx skills add leixingxing1/CN-Grant-Skills
 ```
 
 装好后直接说需求，例如：“这个题目值不值得写？”“帮我写国自然青C的立项依据，材料如下。”
@@ -240,7 +233,7 @@ cn-grant-skills/
 
 **能降 AIGC 检测率吗？** 不承诺。同一篇文章在不同平台的检测结果可能差很多。清洗的目的是让文字具体、有底气，像你自己想清楚之后写的。
 
-**没有我的学科或口怎么办？** 用[通用入口](prompts/00-universal.md)，或选最接近的一个。也欢迎[提交 Issue](https://github.com/YOUR_GITHUB_ID/cn-grant-skills/issues)。
+**没有我的学科或口怎么办？** 用[通用入口](prompts/00-universal.md)，或选最接近的一个。也欢迎[提交 Issue](https://github.com/leixingxing1/CN-Grant-Skills/issues)。
 
 **材料安全吗？** 网页写作台不上传任何内容；但你粘贴给大模型的文字会经过对应平台。未公开的关键数据、涉密内容和患者信息不要粘贴。
 

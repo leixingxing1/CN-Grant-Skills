@@ -28,7 +28,7 @@
 一条命令安装（需要 Node.js），工具会自动识别 `skills/` 中的 <!--N:skills-->7<!--/N--> 个技能：
 
 ```bash
-npx skills add YOUR_GITHUB_ID/cn-grant-skills
+npx skills add leixingxing1/CN-Grant-Skills
 ```
 
 常用参数：
@@ -43,10 +43,10 @@ npx skills add YOUR_GITHUB_ID/cn-grant-skills
 
 完整的工具列表和参数以 skills 命令行工具的文档为准。
 
-**Claude Code 插件市场**：
+**Claude Code 插件市场**（仓库里要有 `.claude-plugin/marketplace.json` 这个隐藏文件才能用；没有就用上面的命令）：
 
 ```text
-/plugin marketplace add YOUR_GITHUB_ID/cn-grant-skills
+/plugin marketplace add leixingxing1/CN-Grant-Skills
 /plugin install cn-grant-skills@cn-grant-skills
 ```
 
