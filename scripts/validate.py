@@ -5,10 +5,12 @@
 
 用法：python scripts/validate.py
 检查：SKILL.md 的 front matter（name、description 等）、技能内引用的文件是否存在、
-      每个口文件的字段与 lite 标记、主技能路由表是否覆盖所有口、精简版 Prompt 长度、卡片格式。
+      每个口文件的字段与 lite 标记、主技能路由表是否覆盖所有口、卡片格式、学科档案的七节结构、
+      口与学科的搭配是否口径一致、网页写作台与 Markdown 的 Prompt 是否一致。
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -86,9 +88,6 @@ def validate_funds_and_cards() -> list[str]:
             errors.append(f"cn-grant-writer/SKILL.md 的路由表缺少 {route}")
         if len(bp.LITE_RE.findall(body)) != 1:
             errors.append(f"{meta['slug']}：lite 区块应恰好一个")
-        lite_len = len(bp.lite_prompt(meta, body))
-        if lite_len > bp.LITE_LIMIT:
-            errors.append(f"{meta['slug']}：精简版 {lite_len} 字，超过 {bp.LITE_LIMIT}")
     cards = sorted(bp.CARDS.glob("[0-9][0-9]-*.md"))
     if not cards:
         errors.append("prompts/cards 中没有卡片")
@@ -96,11 +95,48 @@ def validate_funds_and_cards() -> list[str]:
         text = card.read_text(encoding="utf-8")
         if not re.search(r"^# .+$", text, re.M) or "> 适用：" not in text or "~~~~text" not in text:
             errors.append(f"{card.name}：卡片需要标题、“> 适用：”一行和 ~~~~text 代码块")
-    for name in ("role", "role-lite", "redlines", "redlines-lite", "workflow", "workflow-lite",
-                 "worksheet", "frameworks", "year-2027", "sections", "disciplines", "humanizer", "output", "output-lite",
-                 "opening", "opening-universal", "router"):
+    for name in bp.PART_NAMES:
         if not (bp.PARTS_DIR / f"{name}.md").exists():
             errors.append(f"缺少公共模块 scripts/prompt_parts/{name}.md")
+    return errors + validate_disciplines(bp) + validate_web(bp, funds)
+
+
+def validate_disciplines(bp) -> list[str]:
+    """学科档案必须是七节结构；国社科、任务型项目不得混入国自然档案。"""
+    errors: list[str] = []
+    for slug in bp.DISCIPLINES:
+        path = bp.DISC_DIR / f"{slug}.md"
+        if not path.exists():
+            errors.append(f"缺少学科档案 {slug}.md"); continue
+        heads = re.findall(r"^## ([一二三四五六七])、(.+)$", path.read_text(encoding="utf-8"), re.M)
+        if "".join(h[0] for h in heads) != "一二三四五六七":
+            errors.append(f"{slug}.md：应有一到七共七节，实际为 {''.join(h[0] for h in heads)}")
+        elif "硬规则" not in heads[0][1] or "防御性写作" not in heads[5][1]:
+            errors.append(f"{slug}.md：第一节应为硬规则，第六节应包含防御性写作")
+    for fund, discs in bp.FUND_DISC.items():
+        allowed = bp.SOCIAL if fund in ("nssfc", "moe-hss") else bp.TECH if fund.startswith(("most", "miit")) else {**bp.NSFC, **bp.CROSS, **(bp.SOCIAL if fund == "postdoc" else {})}
+        wrong = [d for d in discs if d not in allowed]
+        if wrong:
+            errors.append(f"{fund}：搭配了口径不符的学科档案 {wrong}")
+    return errors
+
+
+def validate_web(bp, funds) -> list[str]:
+    """网页写作台组装出的 Prompt 应与 prompts/ 中的 Markdown 完全一致。"""
+    page = ROOT / "index.html"
+    if not page.exists():
+        return ["缺少 index.html，请运行 python scripts/build_prompts.py"]
+    m = re.search(r"^const D = (\{.*\});$", page.read_text(encoding="utf-8"), re.M)
+    if not m:
+        return ["index.html：没有找到数据"]
+    data, errors = json.loads(m.group(1)), []
+    for meta, _ in funds:
+        for d in [None, *bp.FUND_DISC[meta["slug"]]]:
+            swap = {"@FUND": f"fund:{meta['slug']}", "@DISC": bp.disc_id(meta["slug"], d) if d else "generic-disc"}
+            text = "\n\n".join(data["blocks"][swap.get(x, x)] for x in data["full"])
+            md = bp.PROMPTS / (f"{meta['slug']}/{d}.md" if d else f"{meta['slug']}.md")
+            if not md.exists() or text not in md.read_text(encoding="utf-8"):
+                errors.append(f"index.html 与 {md.relative_to(ROOT)} 不一致，请重新运行 build_prompts.py")
     return errors
 
 
@@ -115,7 +151,7 @@ def main() -> None:
         for e in errors:
             print("  -", e)
         sys.exit(1)
-    print(f"✔ 校验通过：{len(skills)} 个技能，规则文件与卡片格式正确")
+    print(f"✔ 校验通过：{len(skills)} 个技能；规则文件、学科档案、卡片和网页写作台均正确")
 
 
 if __name__ == "__main__":

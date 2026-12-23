@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>基金本子写作台</title>
+<meta name="description" content="选口、选学科、填材料，复制一份专业的基金申请书写作 Prompt，粘贴到任意大模型。">
+<style>
+:root{
+  --page:#EEF3F0; --sheet:#FFFFFF; --ink:#21332D; --soft:#566B62; --line:#C3D6CC; --grid:#7DB59A;
+  --act:#17694C; --act-ink:#FFFFFF; --pen:#C62A21; --mark:#FFE58A; --mark2:#FFC9C2; --field:#FFFFFF;
+  --kai:"Kaiti SC","STKaiti","KaiTi","楷体","AR PL UKai CN",serif;
+  --hei:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#14201B; --sheet:#1B2A24; --ink:#E4EFE9; --soft:#A3B8AE; --line:#34493F; --grid:#44735F;
+  --act:#7ED0AC; --act-ink:#10201A; --pen:#FF8A7E; --mark:#6A5512; --mark2:#6E2F29; --field:#16231E; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --page:#14201B; --sheet:#1B2A24; --ink:#E4EFE9; --soft:#A3B8AE; --line:#34493F; --grid:#44735F;
+  --act:#7ED0AC; --act-ink:#10201A; --pen:#FF8A7E; --mark:#6A5512; --mark2:#6E2F29; --field:#16231E; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 var(--hei);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 20px 56px}
+a{color:var(--act)}
+button,select,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--grid);outline-offset:2px}
+
+/* 稿纸 */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{margin:0;display:flex;flex-wrap:wrap;font:400 34px/1 var(--kai)}
+h1 span,.ms span{display:grid;place-items:center;border:1px solid var(--grid);margin:0 -1px -1px 0;background:var(--sheet)}
+h1 span{width:54px;height:54px}
+.lead{max-width:40em;margin:16px 0 20px}
+.ms{display:flex;flex-wrap:wrap;font:18px/1 var(--kai);color:var(--soft)}
+.ms span{position:relative;width:29px;height:33px}
+.ms span::after{content:"";position:absolute;left:-1px;right:-1px;top:50%;height:2px;background:var(--pen);transform:scaleX(0);transform-origin:left;animation:strike .05s linear forwards;animation-delay:calc(.4s + var(--i)*.035s)}
+.fix{margin:9px 0 26px;font:21px/1.5 var(--kai);color:var(--pen);opacity:0;animation:show .5s ease-out 1.4s forwards}
+@keyframes strike{to{transform:scaleX(1)}}
+@keyframes show{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ms span::after{animation:none;transform:none}.fix{animation:none;opacity:1}}
+
+/* 选口与学科 */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;max-width:760px;margin-bottom:22px}
+label,.lab{display:block;font-weight:600;margin-bottom:5px}
+.tip{color:var(--soft);font-size:14px;line-height:1.6;font-weight:400}
+select,textarea{width:100%;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:9px 11px}
+select{height:44px}
+textarea{resize:vertical;min-height:62px;line-height:1.6}
+
+/* 页签：像档案袋的侧标 */
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--act)}
+.tabs button{border:1px solid var(--line);border-bottom:0;background:transparent;padding:9px 22px;border-radius:7px 7px 0 0;cursor:pointer;color:var(--soft)}
+.tabs button[aria-selected="true"]{background:var(--act);border-color:var(--act);color:var(--act-ink);font-weight:600}
+.panel{background:var(--sheet);border:1px solid var(--line);border-top:0;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.panel[hidden]{display:none}
+h2{font-size:18px;margin:0 0 4px}
+.step{margin-bottom:22px}
+.opts{display:grid;gap:7px;margin-top:8px}
+.opts label{display:flex;gap:10px;align-items:baseline;font-weight:400;margin:0;padding:8px 11px;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--act);box-shadow:inset 3px 0 0 var(--act)}
+.opts input{accent-color:var(--act)}
+.opts b{font-weight:600}
+
+/* 结果 */
+.out{position:sticky;top:14px;align-self:start}
+.out textarea{height:370px;font-size:14px;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 12px}
+.go{background:var(--act);color:var(--act-ink);border:0;border-radius:4px;padding:11px 24px;font-weight:600;cursor:pointer}
+.go:active{transform:translateY(1px)}
+.sub{background:none;border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer}
+.said{color:var(--act);font-weight:600}
+.chats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+
+/* 写作 */
+.sheet{border:1px solid var(--grid)}
+.sheet summary{padding:10px 13px;cursor:pointer;font-weight:600}
+.sheet .in{padding:2px 13px 13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px 14px}
+.sheet textarea{min-height:84px;font-size:15px}
+.secs h3{font-size:14px;color:var(--soft);font-weight:600;margin:14px 0 6px}
+.secs div{display:flex;flex-wrap:wrap;gap:7px}
+.secs button{border:1px solid var(--line);background:var(--field);border-radius:4px;padding:6px 13px;cursor:pointer}
+.secs button[aria-pressed="true"]{border-color:var(--act);background:var(--act);color:var(--act-ink)}
+.look{border-left:3px solid var(--pen);padding:2px 0 2px 13px;margin:18px 0 14px}
+.look p{margin:0 0 5px}
+
+/* 体检 */
+.read{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:12px 14px;min-height:120px;line-height:1.95}
+mark{background:var(--mark);color:inherit;padding:1px 0;border-radius:2px}
+mark.d{background:var(--mark2)}
+.hits{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.hits li{border-top:1px solid var(--line);padding-top:9px}
+.hits b{font-weight:600}
+footer{margin-top:26px;color:var(--soft);font-size:14px;max-width:62em}
+
+@media (max-width:860px){
+  .wrap{padding:18px 14px 40px}
+  .panel{grid-template-columns:minmax(0,1fr);padding:18px 14px;gap:22px}
+  .out{position:static}.out textarea{height:220px}
+  .top{flex-wrap:wrap;gap:8px 16px}h1{flex-wrap:nowrap}
+  h1 span{width:42px;height:42px;font-size:27px}
+  .ms span{width:24px;height:28px;font-size:16px}.fix{font-size:18px}
+  .pick{grid-template-columns:1fr}
+  .tabs button{flex:1;padding:10px 6px}
+  .go{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <h1 aria-label="基金本子写作台" id="ttl"></h1>
+      <a href="https://github.com/YOUR_GITHUB_ID/cn-grant-skills">GitHub 仓库</a>
+    </div>
+    <p class="lead">选好口和学科，填上材料，复制给任意大模型。它会先洗掉 AI 味和防御性写作，再按你这个学科的规矩写。</p>
+    <div class="ms" id="ms" role="img" aria-label="一句套话被红笔划掉：随着新能源产业的快速发展，析锂问题受到广泛关注。"></div>
+    <p class="fix">快充后期，石墨负极电位可低于 0 V（相对于锂），金属锂开始析出。</p>
+  </header>
+
+  <div class="pick">
+    <div><label for="fund">我要申请</label><select id="fund"></select></div>
+    <div><label for="disc">我的学科</label><select id="disc"></select></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="功能">
+    <button role="tab" id="t-start" aria-controls="start">快速开始</button>
+    <button role="tab" id="t-write" aria-controls="write">写作</button>
+    <button role="tab" id="t-check" aria-controls="check">体检</button>
+  </div>
+
+  <section class="panel" id="start" role="tabpanel" aria-labelledby="t-start">
+    <div>
+      <div class="step">
+        <h2>我现在的情况</h2>
+        <div class="opts" id="stage" role="radiogroup" aria-label="我现在的情况"></div>
+      </div>
+      <div class="step">
+        <label for="mat">我的材料 <span class="tip">可以先空着，模型会问你</span></label>
+        <textarea id="mat" style="min-height:170px"></textarea>
+        <p class="tip">写三五句话就够：研究什么、发现了什么问题、想怎么做、手里有什么证据。未公开的数据、涉密内容和患者信息不要放进来。</p>
+      </div>
+    </div>
+    <div class="out" data-out="start"></div>
+  </section>
+
+  <section class="panel" id="write" role="tabpanel" aria-labelledby="t-write" hidden>
+    <div>
+      <h2>这次写哪一节</h2>
+      <div class="secs" id="secs"></div>
+      <div class="look" id="look"></div>
+      <div class="step">
+        <label for="draft">已有草稿或补充材料</label>
+        <textarea id="draft" style="min-height:120px"></textarea>
+      </div>
+      <details class="sheet" open>
+        <summary>科学问题工作表 <span class="tip">填一次，写每一节都会带上；能填几个填几个</span></summary>
+        <div class="in" id="sheet"></div>
+      </details>
+    </div>
+    <div class="out" data-out="write"></div>
+  </section>
+
+  <section class="panel" id="check" role="tabpanel" aria-labelledby="t-check" hidden>
+    <div>
+      <label for="text">贴一段你的本子</label>
+      <textarea id="text" style="min-height:240px" placeholder="在这里粘贴，右边会立刻标出问题。文字只在你的浏览器里检查，不会上传。"></textarea>
+      <div class="bar">
+        <button class="go" id="copyClean">复制清洗 Prompt</button>
+        <button class="sub" id="demo">看个例子</button>
+        <span class="said" id="saidClean" role="status"></span>
+      </div>
+      <p class="tip">这是规则检查，不是 AI 检测器，也不代表任何检测平台的结果。标出来的不一定都要改：指向具体样本、条件或证据的限定应该保留。</p>
+    </div>
+    <div>
+      <h2 id="sum">还没有内容</h2>
+      <p class="tip"><mark>黄色</mark>是套话和 AI 味，<mark class="d">红色</mark>是防御性写作。</p>
+      <div class="read" id="read"></div>
+      <ul class="hits" id="hits"></ul>
+    </div>
+  </section>
+
+  <footer>工作表和选择保存在你自己的浏览器里，本页不上传任何内容。这里提供的是写作辅助：思想、数据和文献必须来自申请人，生成内容要逐条核实，并按当年要求如实声明 AI 使用情况。规则截至 2026 年 12 月，以当年官方通告、指南和系统提纲为准。</footer>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+const STAGES = [
+  ["idea", "只有一个方向", "先做选题体检，判断值不值得写", "我现在只有方向，还没有成形的题目。请先做选题体检，不要写正文。"],
+  ["plan", "有想法，还没动笔", "先填科学问题工作表", "我已经有想法，还没动笔。请先填写科学问题工作表，再决定先写哪一节。"],
+  ["draft", "有草稿", "先清洗，再诊断", "我有草稿。请先执行第0步清洗，再用不超过五条指出最影响评审结果的问题。"],
+  ["reject", "去年没中", "先读懂评审意见，再决定怎么改", "我去年没有中。请先拆解评审意见，判断该改问题、补证据还是换方向，再动正文。"]
+];
+let S = {fund: "nsfc-qn-c", disc: "", stage: "idea", ver: "full", task: "topic", sheet: {}, mat: "", draft: {}};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem("cn-grant") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("cn-grant", JSON.stringify(S)); } catch (e) {} };
+
+/* 组装：与 prompts/ 目录里的 Markdown 使用同一批积木 */
+const join = ids => ids.map(i => D.blocks[i]).join("\n\n");
+const fund = () => D.funds.find(f => f.slug === S.fund);
+const discBlock = () => { const f = fund(); const d = f && f.discs.find(x => x[0] === S.disc); return d ? d[1] : null; };
+function base(ver) {
+  if (!fund()) return D.blocks.universal;
+  const swap = {"@FUND": "fund:" + S.fund, "@FUNDLITE": "fundlite:" + S.fund, "@DISC": discBlock() || "generic-disc"};
+  return join(D[ver].map(x => swap[x] || x));
+}
+function startPrompt() {
+  const st = STAGES.find(x => x[0] === S.stage), who = fund() ? "申请类别：" + fund().title : "申请类别：还没确定，请先帮我判断";
+  const dn = S.disc && fund() ? "\n学科：" + D.discs[S.disc][0] : "";
+  return base(S.ver) + "\n\n## 申请人的材料\n\n" + who + dn + "\n" + st[3] + (S.mat.trim() ? "\n\n" + S.mat.trim() : "\n\n（还没有附材料，请按上面的要求先问我。）");
+}
+function writePrompt(id = S.task, extra) {
+  const t = D.tasks.tasks.find(x => x.id === id), ids = ["role-lite", "redlines-lite", "humanizer-lite"];
+  if (fund()) ids.push("fundlite:" + S.fund);
+  if (discBlock()) ids.push(discBlock());
+  const rows = D.tasks.sheet.map(f => "- " + f.label + "：" + ((S.sheet[f.key] || "").trim() || "（空）")).join("\n");
+  const has = D.tasks.sheet.some(f => (S.sheet[f.key] || "").trim());
+  const draft = (extra !== undefined ? extra : S.draft[id] || "").trim();
+  return join(ids) + "\n\n## 本次任务：" + t.name + "\n\n" + t.prompt +
+    (has && id !== "clean" ? "\n\n## 我的科学问题工作表\n\n" + rows + "\n\n标“（空）”的项目我还没想清楚：影响本次任务的，先问我；不影响的，标【待核】。" : "") +
+    (draft ? "\n\n## 我的草稿或补充材料\n\n" + draft : (has ? "" : "\n\n（我还没有附材料。请先问我最关键的三个问题。）"));
+}
+
+/* 复制 */
+async function copy(text, say, area) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch (e) { try { area.focus(); area.select(); ok = document.execCommand("copy"); } catch (e2) {} }
+  say.textContent = ok ? "已复制，去粘贴吧" : "没能自动复制，请在文本框里全选后手动复制";
+  clearTimeout(say._t); say._t = setTimeout(() => say.textContent = "", 6000);
+}
+const outs = {};
+$$("[data-out]").forEach(box => {
+  const k = box.dataset.out, n = el("span", {className: "tip"}), ta = el("textarea", {readOnly: true}), say = el("span", {className: "said"});
+  ta.setAttribute("aria-label", "生成的 Prompt"); say.setAttribute("role", "status");
+  const go = el("button", {className: "go", textContent: "复制 Prompt"}); go.onclick = () => copy(ta.value, say, ta);
+  const bar = el("div", {className: "bar"}, go);
+  if (k === "start") {
+    const v = el("button", {className: "sub"});
+    const lab = () => v.textContent = S.ver === "full" ? "换成精简版" : "换成完整版"; lab();
+    v.title = "精简版给有字数上限的平台用"; v.onclick = () => { S.ver = S.ver === "full" ? "lite" : "full"; lab(); render(); };
+    bar.append(v);
+  }
+  bar.append(say);
+  box.append(el("h2", {textContent: "你的 Prompt"}), n, bar, ta, el("p", {className: "lab", textContent: "复制后粘贴到", style: "margin:14px 0 3px"}),
+    el("div", {className: "chats"}, ...D.tasks.chats.map(c => el("a", {href: c[1], textContent: c[0], target: "_blank", rel: "noopener"}))));
+  outs[k] = {ta, n};
+});
+
+/* 体检：规则取自 skills/cn-grant-humanizer/scripts/ai_tells_check.py */
+const RX = D.patterns.flatMap(p => p.re.map(r => { try { return {p, r: new RegExp(r, "g")}; } catch (e) { return null; } })).filter(Boolean);
+const HEDGE = /可能|或许|也许|大致|有望|似乎|倾向于|在一定程度上|一定程度上/g;
+function check() {
+  const t = $("#text").value, m = [];
+  RX.forEach(({p, r}) => { for (const x of t.matchAll(r)) if (x[0]) m.push([x.index, x.index + x[0].length, p]); });
+  for (const s of t.matchAll(/[^。！？；\n]+/g)) {
+    const h = [...s[0].matchAll(HEDGE)];
+    if (h.length > 1) h.forEach(x => m.push([s.index + x.index, s.index + x.index + x[0].length, {id: "H2", name: "层层限定", tip: "同一句只留一个最准确的限定词；有证据的直接陈述。"}]));
+  }
+  m.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const read = $("#read"), hits = new Map(); read.textContent = ""; let pos = 0;
+  m.forEach(([a, b, p]) => {
+    const key = p.id; if (!hits.has(key)) hits.set(key, {p, q: new Set()}); hits.get(key).q.add(t.slice(a, b));
+    if (a < pos) return;
+    read.append(t.slice(pos, a), el("mark", {className: p.id[0] === "H" ? "d" : "", title: p.name + "：" + p.tip, textContent: t.slice(a, b)})); pos = b;
+  });
+  read.append(t.slice(pos));
+  const list = [...hits.values()], d = list.filter(x => x.p.id[0] === "H").length;
+  $("#sum").textContent = !t.trim() ? "还没有内容" : list.length ? "发现 " + list.length + " 类问题，其中防御性写作 " + d + " 类" : "没有命中规则";
+  $("#hits").replaceChildren(...list.map(x => el("li", {}, el("b", {textContent: x.p.name + "："}), x.p.tip, el("div", {className: "tip", textContent: "“" + [...x.q].slice(0, 3).join("”“") + "”"}))));
+}
+
+/* 渲染 */
+function discOptions() {
+  const f = fund(), s = $("#disc"); s.replaceChildren();
+  s.disabled = !f;
+  s.append(new Option(f ? "请选择（选了会更专业）" : "确定口之后再选", ""));
+  (f ? f.discs : []).forEach(([d]) => s.append(new Option(D.discs[d][0], d, false, false)));
+  if (!f || !f.discs.some(x => x[0] === S.disc)) S.disc = "";
+  s.value = S.disc;
+}
+function task() {
+  const t = D.tasks.tasks.find(x => x.id === S.task) || D.tasks.tasks[0];
+  $$("#secs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === t.id));
+  $("#look").replaceChildren(el("p", {textContent: t.look}), el("p", {className: "tip", textContent: "先准备：" + t.need}));
+  $("#draft").placeholder = t.draft; $("#draft").value = S.draft[t.id] || "";
+}
+function render() {
+  const a = startPrompt(), b = writePrompt();
+  outs.start.ta.value = a; outs.start.n.textContent = "约 " + a.length + " 字" + (S.disc ? "，已写入" + D.discs[S.disc][0] + "的规则" : "");
+  outs.write.ta.value = b; outs.write.n.textContent = "约 " + b.length + " 字，只写这一节";
+  save();
+}
+const TABS = ["start", "write", "check"];
+function show(id, focus) {
+  if (!TABS.includes(id)) id = "start";
+  TABS.forEach(t => { const on = t === id; $("#" + t).hidden = !on; const b = $("#t-" + t); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+}
+
+[..."基金本子写作台"].forEach(c => $("#ttl").append(el("span", {textContent: c, ariaHidden: "true"})));
+[..."随着新能源产业的快速发展，析锂问题受到广泛关注。"].forEach((c, i) => { const x = el("span", {textContent: c}); x.style.setProperty("--i", i); $("#ms").append(x); });
+D.funds.forEach(f => $("#fund").append(new Option(f.title, f.slug)));
+$("#fund").append(new Option("不确定，请帮我判断", "none"));
+$("#fund").value = fund() ? S.fund : "none";
+$("#fund").onchange = e => { S.fund = e.target.value; discOptions(); render(); };
+$("#disc").onchange = e => { S.disc = e.target.value; render(); };
+STAGES.forEach(([id, name, tip]) => {
+  const r = el("input", {type: "radio", name: "stage", value: id, checked: S.stage === id}); r.onchange = () => { S.stage = id; render(); };
+  $("#stage").append(el("label", {}, r, el("span", {}, el("b", {textContent: name}), el("span", {className: "tip", textContent: "　" + tip}))));
+});
+$("#mat").value = S.mat; $("#mat").oninput = e => { S.mat = e.target.value; render(); };
+D.tasks.sheet.forEach(f => {
+  const ta = el("textarea", {id: "s-" + f.key, value: S.sheet[f.key] || "", placeholder: f.hint, rows: 2}); ta.oninput = () => { S.sheet[f.key] = ta.value; render(); };
+  const lb = el("label", {textContent: f.label}); lb.htmlFor = ta.id; $("#sheet").append(el("div", {}, lb, ta));
+});
+const wipe = el("button", {className: "sub", textContent: "清空工作表", style: "justify-self:start;align-self:end"});
+wipe.onclick = () => {
+  if (wipe.textContent !== "再点一次就清空") { wipe.textContent = "再点一次就清空"; setTimeout(() => wipe.textContent = "清空工作表", 4000); return; }
+  S.sheet = {}; $$("#sheet textarea").forEach(t => t.value = ""); wipe.textContent = "清空工作表"; render();
+};
+$("#sheet").append(wipe);
+[...new Set(D.tasks.tasks.map(t => t.group))].forEach(g => $("#secs").append(el("h3", {textContent: g}), el("div", {}, ...D.tasks.tasks.filter(t => t.group === g).map(t => {
+  const b = el("button", {textContent: t.name}); b.dataset.id = t.id; b.onclick = () => { S.task = t.id; task(); render(); }; return b; }))));
+$("#draft").oninput = e => { S.draft[S.task] = e.target.value; render(); };
+$("#text").oninput = check;
+$("#demo").onclick = () => { $("#text").value = "随着人工智能的快速发展，该问题日益受到广泛关注。大量研究表明，该方法具有重要意义。初步结果可能在一定程度上提示该通路或许参与调控。若实验结果不理想，将改用其他方法。受限于样本量，本项目难以全面阐明其机制，具体方案将根据实际情况确定。预实验（n=3）提示该分子参与调控。"; check(); };
+$("#copyClean").onclick = () => copy(writePrompt("clean", $("#text").value), $("#saidClean"), $("#text"));
+TABS.forEach((t, i) => { const b = $("#t-" + t); b.onclick = () => { show(t); history.replaceState(null, "", "#" + t); };
+  b.onkeydown = e => { const k = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (k) { const n = TABS[(i + k + 3) % 3]; show(n, true); } }; });
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+discOptions(); task(); render(); check(); show(location.hash.slice(1) || "start");
+</script>
+</body>
+</html>

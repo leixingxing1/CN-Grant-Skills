@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ID_TOKEN = "YOUR_" + "GITHUB_ID"   # 拆开书写，避免替换脚本自身
 NAME_TOKEN = "YOUR_" + "NAME"
-TEXT_SUFFIXES = {".md", ".json", ".yml", ".yaml", ".py", ".txt", ".svg", ".toml", ""}
+TEXT_SUFFIXES = {".md", ".html", ".json", ".yml", ".yaml", ".py", ".txt", ".svg", ".toml", ""}
 SKIP_DIRS = {".git", "dist", "__pycache__", "node_modules"}
 SKIP_FILES = {"scripts/init_repo.py"}
 
@@ -45,7 +45,8 @@ def main() -> None:
             text = f.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
-        new = (text.replace(f"{ID_TOKEN}/cn-grant-skills", f"{args.user}/{args.repo}")
+        new = (text.replace(f"{ID_TOKEN}.github.io/cn-grant-skills", f"{args.user.lower()}.github.io/{args.repo}")
+                   .replace(f"{ID_TOKEN}/cn-grant-skills", f"{args.user}/{args.repo}")
                    .replace(ID_TOKEN, args.user)
                    .replace(NAME_TOKEN, args.name))
         if new != text:
